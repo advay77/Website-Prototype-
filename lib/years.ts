@@ -10,7 +10,8 @@ const past = (y: string): YearShot[] =>
   });
 
 // 2026 photos from the gallery, chosen so none repeats elsewhere on the Summit page.
-const PICK_2026 = [98,  102,  106,  130,  137,  142,  146,  151,  156,  162,  168,  172,  176,  181,  185,  191,  198,  202,  206,  212,  216,  220,  226,  247,  251,  264,  268,  273,  281,  317,  324,  340,  354,  358];
+// People first; venue, signage and slides last.
+const PICK_2026 = [251, 324, 340, 137, 247, 264, 273, 206, 130, 142, 146, 156, 162, 168, 172, 176, 185, 191, 202, 212, 216, 220, 226, 268, 281, 317, 354, 358, 98, 102, 106, 151, 181, 198];
 const g3 = (i: number) => String(i).padStart(3, '0');
 const now = PICK_2026.map((i, k) => ({ src: `/assets/gallery/l/${g3(i)}.webp`, thumb: `/assets/gallery/t/${g3(i)}.webp`, alt: `DISCOVER Summit 2026, photo ${k + 1}` }));
 
