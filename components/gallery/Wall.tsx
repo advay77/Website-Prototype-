@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ITEMS, YEARS, thumb, large, type GItem } from '@/lib/gallery';
 
@@ -139,17 +139,8 @@ export function Wall() {
   return (
     <section className="wall-sec" aria-label="All Summit photos">
       <div className="wall-bar wrap">
-        <div>
-          <h2>Drag to explore.</h2>
-        </div>
-        <div className="wall-filters" role="tablist" aria-label="Year">
-          <button role="tab" aria-selected={year === null} className={year === null ? 'on' : ''} onClick={() => setYear(null)}>All</button>
-          {YEARS.map((y) => (
-            <button key={y} role="tab" aria-selected={year === y} className={year === y ? 'on' : ''} onClick={() => setYear(y)}>
-              {y}
-            </button>
-          ))}
-        </div>
+        <YearPicker year={year} setYear={setYear} />
+        <h2 className="wall-drag">Drag to explore <i aria-hidden="true"><b>←</b><b>→</b></i></h2>
       </div>
       <div className="wall" ref={stage} tabIndex={0} aria-label="Photo wall. Drag, swipe or use the arrow keys to move; select a photo to open it.">
         <div className="wall-layer" ref={layer} />
@@ -157,6 +148,32 @@ export function Wall() {
       </div>
       {open !== null && <Viewer list={list} index={open} from={opener.current} onChange={setOpen} onClose={() => setOpen(null)} />}
     </section>
+  );
+}
+
+/** Year filter: a segmented track with a pill that slides to the chosen year. */
+function YearPicker({ year, setYear }: { year: number | null; setYear: (y: number | null) => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState({ x: 0, w: 0, y: 0, h: 0 });
+  useLayoutEffect(() => {
+    const place = () => {
+      const b = track.current?.querySelector<HTMLButtonElement>('button.on');
+      if (b) setPill({ x: b.offsetLeft, w: b.offsetWidth, y: b.offsetTop, h: b.offsetHeight });
+    };
+    place();
+    addEventListener('resize', place);
+    return () => removeEventListener('resize', place);
+  }, [year]);
+  const opts: (number | null)[] = [null, ...YEARS];
+  return (
+    <div className="wall-filters" role="tablist" aria-label="Year" ref={track}>
+      <span className="wf-pill" aria-hidden="true" style={{ transform: `translate(${pill.x}px, ${pill.y}px)`, width: pill.w, height: pill.h }} />
+      {opts.map((y) => (
+        <button key={y ?? 'all'} role="tab" aria-selected={year === y} className={year === y ? 'on' : ''} onClick={() => setYear(y)}>
+          {y ?? 'All years'}
+        </button>
+      ))}
+    </div>
   );
 }
 
