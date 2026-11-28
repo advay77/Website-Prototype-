@@ -7,7 +7,7 @@ import { SpeakerDeck } from '@/components/summit/SpeakerDeck';
 import { WhyFlip } from '@/components/summit/WhyFlip';
 import { Net } from '@/components/Net';
 import { SummitPass } from '@/components/summit/SummitPass';
-import { YearRoute } from '@/components/summit/YearRoute';
+import { YearOptions } from '@/components/summit/YearOptions';
 import { YEARS } from '@/lib/years';
 import { Stories, type Story } from '@/components/summit/Stories';
 import { LiveMosaicBg } from '@/components/summit/LiveMosaicBg';
@@ -236,7 +236,7 @@ export default function SummitPage() {
             <div><h2>Ten Summits. One growing network.</h2></div>
             <p>From our first gathering in 2017 to the Decade of DISCOVER. Tap a year to see its photos.</p>
           </div>
-          <div className="reveal"><YearRoute years={YEARS} /></div>
+          <div className="reveal"><YearOptions years={YEARS} /></div>
         </div>
       </section>
 
