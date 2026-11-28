@@ -53,18 +53,12 @@ function Postcard() {
     <section className="ct1">
       <div className="wrap ct1-grid">
         <div className="ct1-left">
-          <div className="ct-eyebrow">Contact · DISCOVER Supply Chain</div>
           <h1>Say hello.<br /><em>We read every message.</em></h1>
           <p className="ct1-lead">Questions about the Summit, sponsoring, membership or anything else: send us a note and a real person on the team will write back.</p>
           <div className="ct1-lines">
             <a href={`mailto:${EMAIL}`}><i>{Icon.mail}</i><span><small>Email</small>{EMAIL}</span></a>
             <a href={`tel:${PHONE.replace(/-/g, '')}`}><i>{Icon.phone}</i><span><small>Phone</small>{PHONE}</span></a>
             <div><i>{Icon.clock}</i><span><small>Reply time</small>Within 2 business days</span></div>
-          </div>
-          <div className="ct1-polas" aria-hidden="true">
-            <figure style={{ ['--r' as string]: '-7deg' }}><img src={g(421, 't')} alt="" /><figcaption>Gala night</figcaption></figure>
-            <figure style={{ ['--r' as string]: '4deg' }}><img src={g(237, 't')} alt="" /><figcaption>Class of 2026</figcaption></figure>
-            <figure style={{ ['--r' as string]: '-2deg' }}><img src={g(178, 't')} alt="" /><figcaption>See you in NY</figcaption></figure>
           </div>
         </div>
 

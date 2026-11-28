@@ -55,7 +55,6 @@ export function ScrollHero() {
           </div>
         </div>
 
-        <a className="sh-hint" href="#why" aria-label="Scroll to the next section"><span>Scroll</span><i /></a>
       </div>
     </section>
   );

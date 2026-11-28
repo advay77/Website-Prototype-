@@ -14,12 +14,25 @@
 
 /* ---------- Wall ---------- */
 .wall-sec { padding: 70px 0 0; background: var(--ink); color: #fff; }
-.wall-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+.wall-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
 .wall-bar .tag { color: var(--sky); }
-.wall-filters { display: flex; flex-wrap: wrap; gap: 6px; }
-.wall-filters button { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #dbe5f5; border-radius: 999px; padding: 8px 14px; font: 600 .9rem var(--body); cursor: pointer; transition: background .2s, color .2s; }
-.wall-filters button small { opacity: .6; font-weight: 500; margin-left: 2px; }
-.wall-filters button.on { background: #fff; color: var(--ink); }
+.wall-filters { position: relative; display: flex; flex-wrap: wrap; gap: 2px; padding: 5px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.wall-filters button { position: relative; z-index: 1; border: 0; background: none; color: #b9c8e2; border-radius: 999px; padding: 9px 16px; font: 600 .9rem var(--mono); letter-spacing: .02em; cursor: pointer; transition: color .3s, transform .2s; }
+.wall-filters button:hover { color: #fff; transform: translateY(-1px); }
+.wall-filters button.on { color: #fff; }
+.wf-pill { position: absolute; left: 0; top: 0; border-radius: 999px; background: linear-gradient(135deg, #0a72ba, #3b8fe0); box-shadow: 0 8px 22px -8px rgba(59,143,224,.9), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .45s cubic-bezier(.3,1.35,.5,1), width .45s cubic-bezier(.3,1.35,.5,1), height .3s; }
+.wall-drag { display: flex; align-items: center; gap: 14px; margin-left: auto; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.wall-drag i { display: inline-flex; gap: 4px; font-style: normal; }
+.wall-drag i b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); font-size: 1rem; color: var(--sky); animation: nudgeL 1.6s ease-in-out infinite; }
+.wall-drag i b + b { animation-name: nudgeR; }
+@keyframes nudgeL { 50% { transform: translateX(-4px); } }
+@keyframes nudgeR { 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .wall-drag i b { animation: none; } .wf-pill { transition: none; } }
+@media (max-width: 760px) {
+  .wall-filters { border-radius: 18px; }
+  .wall-filters button { padding: 8px 12px; font-size: .82rem; }
+  .wall-drag { margin-left: 0; }
+}
 .wall { position: relative; height: 82vh; min-height: 520px; overflow: hidden; cursor: grab; touch-action: none; user-select: none; outline: none;
   mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
 .wall.dragging { cursor: grabbing; }
@@ -42,3 +55,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .mosaic { height: auto; } .mosaic-stick { position: relative; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Same moment, every year: bigger photos, full width ---------- */
+.s-same .wrap { max-width: 1440px; }
+.s-same .board { grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 18px 18px 28px; }
+.s-same .flip { aspect-ratio: 4 / 3; }
+.s-same .flip figcaption { left: 14px; bottom: 14px; }
+.s-same .flip figcaption span { font-size: 1.1rem; padding: 6px 11px; }
+.s-same .board-bar { bottom: 11px; left: 18px; right: 18px; }
+@media (max-width: 980px) { .s-same .board { grid-template-columns: none; grid-auto-columns: 78%; } }
