@@ -174,9 +174,38 @@ function Stack({ years }: { years: Year[] }) {
   );
 }
 
-const OPTIONS = { now: YearRoute, a: Accordion, b: Cards, c: Stack } as const;
+/* ───── D · Year wall: all ten Summits at once, each tile flicks through its photos on hover ───── */
+function Wall({ years }: { years: Year[] }) {
+  const [hot, setHot] = useState<number | null>(null);
+  const [k, setK] = useState(0);
+  const [open, setOpen] = useState<{ y: Year; i: number } | null>(null);
+  useEffect(() => {
+    if (hot === null || reduce()) return;
+    const id = setInterval(() => setK((x) => x + 1), 1100);
+    return () => clearInterval(id);
+  }, [hot]);
+  return (
+    <div className="yd">
+      {years.map((v, i) => {
+        const on = hot === i && v.shots.length > 1;
+        const s = v.shots.length ? v.shots[on ? k % Math.min(6, v.shots.length) : 0] : null;
+        return (
+          <button key={v.year} className={`yd-t${v.shots.length ? '' : ' virtual'}`} onMouseEnter={() => { setHot(i); setK(0); }} onMouseLeave={() => setHot(null)}
+            onClick={() => v.shots.length && setOpen({ y: v, i: 0 })} aria-label={`${v.year}, ${label(v)}${v.shots.length ? `, ${v.shots.length} photos` : ''}`}>
+            {s ? <img src={s.thumb} alt="" loading="lazy" /> : <OnlineArt y={v} />}
+            <span className="yd-yr">{v.year}</span>
+            <span className="yd-cap"><b>{label(v)}</b><small>{v.shots.length ? `${v.shots.length} photos →` : v.note}</small></span>
+          </button>
+        );
+      })}
+      {open && <Viewer y={open.y} at={open.i} set={(i) => setOpen(i === null ? null : { y: open.y, i })} />}
+    </div>
+  );
+}
+
+const OPTIONS = { now: YearRoute, a: Accordion, b: Cards, c: Stack, d: Wall } as const;
 type K = keyof typeof OPTIONS;
-const NAMES: Record<K, string> = { now: 'Current', a: 'A', b: 'B', c: 'C' };
+const NAMES: Record<K, string> = { now: 'Current', a: 'A', b: 'B', c: 'C', d: 'D' };
 
 /** The years section, with design options for the client (?yr=a|b|c). */
 export function YearOptions({ years }: { years: Year[] }) {

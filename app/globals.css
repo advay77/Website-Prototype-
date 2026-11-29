@@ -420,3 +420,11 @@ nav.main a, .head-cta a { white-space: nowrap; }
   .head-cta .login { display: none; }
   nav.main { font-size: .93rem; }
 }
+
+/* Phone footer: brand on top, link lists two by two, tighter */
+@media (max-width: 760px) {
+  footer.site { padding: 48px 0 28px; }
+  footer.site .top { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  footer.site .top > :first-child { grid-column: 1 / -1; }
+  footer.site h5 { margin-bottom: 10px; }
+}

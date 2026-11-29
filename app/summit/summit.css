@@ -791,3 +791,39 @@
 }
 .s-years { overflow-x: clip; }
 .yc-table { overflow: visible; }
+
+/* Alignment pass (client review, round 2) */
+.s-partners-why .marquee .track { align-items: center; }
+.s-partners-why .marquee img { object-fit: contain; }
+.s-deck { padding-bottom: 72px; }
+.s-stories { padding-top: 84px; }
+/* D · Year wall */
+.yd { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.yd-t { position: relative; aspect-ratio: 4 / 5; border: 0; padding: 0; border-radius: 20px; overflow: hidden; cursor: zoom-in; background: #0d214a; isolation: isolate; text-align: left; color: #fff; }
+.yd-t.virtual { cursor: default; }
+.yd-t img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: filter .4s; filter: saturate(.85) brightness(.85); }
+.yd-t:hover img { filter: none; }
+.yd-t::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,22,52,.5) 0%, transparent 30%, transparent 55%, rgba(8,22,52,.9)); }
+.yd-yr { position: absolute; left: 16px; top: 12px; font: 700 2rem var(--head); letter-spacing: -.03em; }
+.yd-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; display: grid; }
+.yd-cap b { font: 600 1.05rem var(--head); }
+.yd-cap small { color: #c9d6ee; font-size: .85rem; }
+.yd-t.virtual .yo-online b, .yd-t.virtual .yo-online small { display: none; }
+@media (max-width: 980px) { .yd { grid-template-columns: repeat(2, 1fr); gap: 10px; } .yd-t { aspect-ratio: 1; } .yd-yr { font-size: 1.5rem; } }
+
+/* ═════════ Phone: fewer, shorter scrolls ═════════ */
+@media (max-width: 760px) {
+  section { padding: 60px 0; }
+  /* Learn / Connect / Grow side by side: swipe between them */
+  .why.why-flip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 4px 22px 10px; scrollbar-width: none; }
+  .why.why-flip::-webkit-scrollbar { display: none; }
+  .why-flip .fc { flex: 0 0 76%; height: 360px; scroll-snap-align: center; }
+  /* Pricing cards side by side: swipe between them */
+  .prices { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 16px 22px 10px; scrollbar-width: none; }
+  .prices::-webkit-scrollbar { display: none; }
+  .prices { align-items: flex-start; }
+  .prices .price { flex: 0 0 86%; scroll-snap-align: center; }
+  /* 2026 in motion: shorter rows */
+  .bento { grid-template-rows: 190px 140px 130px 140px 130px; gap: 8px; }
+  .sec-head { margin-bottom: 30px; gap: 14px; }
+}

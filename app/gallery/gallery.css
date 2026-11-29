@@ -64,3 +64,15 @@
 .s-same .flip figcaption span { font-size: 1.1rem; padding: 6px 11px; }
 .s-same .board-bar { bottom: 11px; left: 18px; right: 18px; }
 @media (max-width: 980px) { .s-same .board { grid-template-columns: none; grid-auto-columns: 78%; } }
+
+/* Heading above the logo, line below it (fades as the dive starts) */
+.mosaic-head { position: absolute; inset: 0; z-index: 2; pointer-events: none; text-align: center; }
+.mosaic-head h1 { position: absolute; left: 0; right: 0; bottom: calc(100% - var(--lt, 30vh) + 22px); padding: 0 20px; font: 700 clamp(2rem, 4.6vw, 4rem)/1.02 var(--head); letter-spacing: -.03em; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.mosaic-head h1 em { font-style: normal; color: var(--sky); }
+.mosaic-head p { position: absolute; left: 0; right: 0; top: calc(var(--lb, 70vh) + 20px); padding: 0 20px; color: #c8d4f2; font-size: clamp(.95rem, 1.4vw, 1.15rem); }
+.s-same .flip::before { height: 1px; background: rgba(8,22,52,.25); }
+@media (max-width: 760px) {
+  .mosaic { height: 260vh; }
+  .mosaic-head h1 { font-size: 1.75rem; }
+  .mosaic-head p { font-size: .9rem; }
+}

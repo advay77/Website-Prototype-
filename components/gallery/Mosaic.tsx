@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GALLERY, thumb } from '@/lib/gallery';
@@ -16,6 +16,15 @@ const SLOTS: Slot[] = [
   { dc: 0, dr: 0, x: -0.54, y: -0.54 }, { dc: 1, dr: 0, x: 0.54, y: -0.54 },
   { dc: 0, dr: 1, x: -0.54, y: 0.54 }, { dc: 1, dr: 1, x: 0.54, y: 0.54 },
 ];
+/** Heading above the logo and a line below it. The client picks one; the preview tries others with ?h=1..5. */
+const N_PHOTOS = GALLERY.items.length.toLocaleString('en-US');
+const HEADS: { top: string; em: string; sub: string }[] = [
+  { top: 'The DISCOVER', em: 'Wall of Fame', sub: `Every face, every Summit since 2017: ${N_PHOTOS} photos make up the logo.` },
+  { top: 'A decade of', em: 'DISCOVER', sub: `${N_PHOTOS} moments. One community. Look closer.` },
+  { top: 'Made of', em: 'moments', sub: `Every tile is a real photo from a DISCOVER Summit. Hover to look closer.` },
+  { top: 'The people', em: 'behind the logo', sub: `${N_PHOTOS} Summit photos, 2017 to 2026, one logo. Scroll to dive in.` },
+  { top: 'Ten years.', em: 'One frame.', sub: `Every DISCOVER Summit, every handshake and every Gala, in ${N_PHOTOS} photos.` },
+];
 const ramp = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 
 /**
@@ -28,6 +37,9 @@ export function Mosaic() {
   const root = useRef<HTMLElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const outro = useRef<HTMLDivElement>(null);
+  const head = useRef<HTMLDivElement>(null);
+  const [h, setH] = useState(3);
+  useEffect(() => { const q = Number(new URLSearchParams(location.search).get('h')); if (q >= 1 && q <= HEADS.length) setH(q - 1); }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -120,7 +132,7 @@ export function Mosaic() {
         const c = Math.min(cols - 1, Math.max(0, pc + sl.dc)), r = Math.min(rows - 1, Math.max(0, pr + sl.dr));
         picked.set(r * cols + c, sl);
       }
-      const B = Math.min(230, Math.max(92, Math.min(W, H) * 0.17));
+      const B = W < 600 ? Math.max(64, W * 0.2) : Math.min(230, Math.max(92, Math.min(W, H) * 0.17));
       // Keep the whole group of cards on screen.
       let ex = 0, ey = 0;
       for (const sl of SLOTS) { ex = Math.max(ex, Math.abs(sl.x) + 0.62); ey = Math.max(ey, Math.abs(sl.y) + 0.62); }
@@ -169,6 +181,7 @@ export function Mosaic() {
       // The dive ends on a calm navy screen for the closing line (no single photo).
       const fade = ramp(p, 0.4, 0.68);
       if (fade > 0) { ctx.globalAlpha = fade; ctx.fillStyle = '#081634'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+      if (head.current) { head.current.style.setProperty('--lt', `${oy}px`); head.current.style.setProperty('--lb', `${oy + rows * s}px`); const v = 1 - ramp(p, 0.0, 0.06); head.current.style.opacity = String(v * ramp(assemble, 0.5, 1)); }
       if (outro.current) { const v = ramp(p, 0.84, 0.95); outro.current.style.opacity = String(v); outro.current.style.transform = `translateY(${20 * (1 - v)}px)`; }
     };
 
@@ -196,13 +209,15 @@ export function Mosaic() {
   return (
     <section ref={root} className="mosaic" aria-label={`The DISCOVER gallery: ${GALLERY.items.length} Summit photos forming the DISCOVER logo`}>
       <div className="mosaic-stick">
-        <h1 className="sr-only">The DISCOVER gallery: {GALLERY.items.length} Summit photos, 2017–2026</h1>
+        <div ref={head} className="mosaic-head" style={{ opacity: 0 }}>
+          <h1>{HEADS[h].top} <em>{HEADS[h].em}</em></h1>
+          <p>{HEADS[h].sub}</p>
+        </div>
         <canvas ref={cv} className="mosaic-cv" aria-hidden="true" />
         <div ref={outro} className="mosaic-outro">
           <b>Now explore every one of them.</b>
           <span>Drag the wall below in any direction ↓</span>
         </div>
-        <div className="mosaic-hint" aria-hidden="true">Scroll</div>
       </div>
     </section>
   );

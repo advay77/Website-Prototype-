@@ -29,7 +29,7 @@ export function Bento({ tiles, photos }: { tiles: Tile[]; photos: Shot[] }) {
   const openPhoto = (name: string) => setOpen(Math.max(0, photos.findIndex((p) => p.name === name)));
   return (
     <>
-      <div className="bento reveal stagger">
+      <div className="bento">
         {tiles.map((t) => (
           <button key={t.area} className={`b-tile${t.video ? ' is-video' : ''}`} style={{ gridArea: t.area }} onClick={() => openPhoto(t.name)} aria-label={`Open photo: ${t.alt}`}>
             {t.video ? (

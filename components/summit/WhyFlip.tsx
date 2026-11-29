@@ -32,7 +32,7 @@ export function WhyFlip({ cards }: { cards: Card[] }) {
       {cards.map((c, i) => {
         const flipped = open === c.key;
         return (
-          <div key={c.key} className={`fc${flipped ? ' flipped' : ''}${nudged && i === 0 && !open ? ' nudge' : ''}`}>
+          <div key={c.key} className={`fc${flipped ? ' flipped' : ''}`}>
             <div className="fc-in">
               {/* front */}
               <button className="fc-face fc-front" onClick={() => setOpen(c.key)} aria-expanded={flipped} aria-label={`${c.title}: show what you get`} tabIndex={flipped ? -1 : 0}>
