@@ -94,12 +94,12 @@ const MOMENTS = [
 ];
 
 const BENTO = [
-  { area: 'hall', name: 'hall', alt: 'The full Summit ballroom during a keynote', label: 'Keynote morning', video: true },
-  { area: 'gala', name: 'gala', alt: 'Award moment at the DISCOVER Gala', label: 'Gala awards', video: true, pos: '50% 18%' },
+  { area: 'hall', name: 'hall', alt: 'The full Summit ballroom during a keynote', label: 'Keynote morning', pos: '50% 60%' },
+  { area: 'gala', name: 'gala', alt: 'Award moment at the DISCOVER Gala', label: 'Gala awards', pos: '50% 38%' },
   { area: 'joy', name: 'joy', alt: 'Attendee celebrating on the dance floor', label: 'Gala night', pos: '50% 25%' },
   { area: 'net', name: 'networking', alt: 'Leaders talking between sessions', label: 'Between sessions' },
   { area: 'work', name: 'r-03', alt: 'Workshop teams sharing ideas', label: 'Workshops' },
-  { area: 'dance', name: 'dance', alt: 'The Gala dance floor', label: 'The dance floor', video: true },
+  { area: 'dance', name: 'dance', alt: 'The Gala dance floor', label: 'The dance floor', pos: '50% 45%' },
   { area: 'awards', name: 'awards', alt: 'Award winners on stage', label: 'Recognition', pos: '35% 40%' },
 ];
 
