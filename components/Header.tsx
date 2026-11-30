@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { NAV } from '@/lib/site';
+import { NAV, HIDDEN_NAV } from '@/lib/site';
 
 export function Header() {
   const path = usePathname();
@@ -21,7 +21,7 @@ export function Header() {
             <img src="/assets/img/discover-logo.png" alt="DISCOVER Supply Chain" />
           </Link>
           <nav className="main">
-            {NAV.map(([href, label]) => (
+            {NAV.filter(([, , key]) => !HIDDEN_NAV.includes(key)).map(([href, label]) => (
               <Link key={href} href={href} className={path === href ? 'active' : ''}>
                 {label}
               </Link>
