@@ -17,12 +17,12 @@ const SLOTS: Slot[] = [
   { dc: 0, dr: 1, x: -0.54, y: 0.54 }, { dc: 1, dr: 1, x: 0.54, y: 0.54 },
 ];
 /** Heading above the logo and a line below it. The client picks one; the preview tries others with ?h=1..5. */
-const N_PHOTOS = GALLERY.items.length.toLocaleString('en-US');
+const N_PHOTOS = '1,000+';
 const HEADS: { top: string; em: string; sub: string }[] = [
   { top: 'The DISCOVER', em: 'Wall of Fame', sub: `Every face, every Summit since 2017: ${N_PHOTOS} photos make up the logo.` },
   { top: 'A decade of', em: 'DISCOVER', sub: `${N_PHOTOS} moments. One community. Look closer.` },
   { top: 'Made of', em: 'moments', sub: `Every tile is a real photo from a DISCOVER Summit. Hover to look closer.` },
-  { top: 'The people', em: 'behind the logo', sub: `${N_PHOTOS} Summit photos, 2017 to 2026, one logo. Scroll to dive in.` },
+  { top: 'The people', em: 'behind the logo', sub: `${N_PHOTOS} memories from ten Summits, captured in one logo.` },
   { top: 'Ten years.', em: 'One frame.', sub: `Every DISCOVER Summit, every handshake and every Gala, in ${N_PHOTOS} photos.` },
 ];
 const ramp = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
@@ -67,10 +67,15 @@ export function Mosaic() {
     let W = 0, H = 0, dpr = 1;
 
     const build = () => {
-      cols = innerWidth < 760 ? 46 : 78;
-      rows = Math.round((cols * logo.naturalHeight) / logo.naturalWidth) + 2;
+      cols = innerWidth < 760 ? 58 : 78;
+      const logoRows = Math.round((cols * logo.naturalHeight) / logo.naturalWidth);
+      // On tall (portrait) screens the logo alone leaves big empty bands above and
+      // below it, so the photo field grows to fill about 58% of the screen height.
+      const fill = Math.floor((innerHeight * (innerWidth < 600 ? 0.42 : 0.58)) / ((innerWidth * 0.9) / cols));
+      const pad = innerHeight > innerWidth ? Math.max(1, Math.round((fill - logoRows) / 2)) : 1; // desktop stays as is
+      rows = logoRows + pad * 2;
       const off = document.createElement('canvas'); off.width = cols; off.height = rows;
-      const o = off.getContext('2d')!; o.drawImage(logo, 0, 1, cols, rows - 2);
+      const o = off.getContext('2d')!; o.drawImage(logo, 0, pad, cols, logoRows);
       const px = o.getImageData(0, 0, cols, rows).data;
       cells = []; let k = 0;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -94,7 +99,7 @@ export function Mosaic() {
           }
         }
         const rs = comp.map((i) => (i / cols) | 0), tall = Math.max(...rs) - Math.min(...rs) + 1;
-        if (tall <= Math.max(4, rows * 0.22)) for (const i of comp) cells[i].on = false;
+        if (tall <= Math.max(4, (logoRows + 2) * 0.22)) for (const i of comp) cells[i].on = false;
       }
       // focal tile: a filled cell near the middle of the logo
       const mid = cells.filter((x) => x.on).sort((a, b) => Math.hypot(a.c - cols * 0.5, a.r - rows * 0.5) - Math.hypot(b.c - cols * 0.5, b.r - rows * 0.5));
