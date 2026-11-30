@@ -234,7 +234,10 @@ export default function SummitPage() {
         <div className="wrap">
           <div className="sec-head reveal">
             <div><h2>Ten Summits. One growing network.</h2></div>
-            <p>From our first gathering in 2017 to the Decade of DISCOVER. Tap a year to see its photos.</p>
+            <div className="yr-head-r">
+              <p>From our first gathering in 2017 to the Decade of DISCOVER. Tap a year to see its photos.</p>
+              <Link className="btn btn-white yr-gallery-btn" href="/gallery">Explore the full gallery <span className="arr">→</span></Link>
+            </div>
           </div>
           <div className="reveal"><YearOptions years={YEARS} /></div>
         </div>

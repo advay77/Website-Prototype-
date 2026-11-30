@@ -827,3 +827,6 @@
   .bento { grid-template-rows: 190px 140px 130px 140px 130px; gap: 8px; }
   .sec-head { margin-bottom: 30px; gap: 14px; }
 }
+/* Ten Summits: link to the gallery under the intro */
+.yr-head-r { display: grid; gap: 18px; justify-items: start; }
+.yr-gallery-btn { padding: 12px 22px; }

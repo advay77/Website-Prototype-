@@ -191,10 +191,10 @@ function Wall({ years }: { years: Year[] }) {
         const s = v.shots.length ? v.shots[on ? k % Math.min(6, v.shots.length) : 0] : null;
         return (
           <button key={v.year} className={`yd-t${v.shots.length ? '' : ' virtual'}`} onMouseEnter={() => { setHot(i); setK(0); }} onMouseLeave={() => setHot(null)}
-            onClick={() => v.shots.length && setOpen({ y: v, i: 0 })} aria-label={`${v.year}, ${label(v)}${v.shots.length ? `, ${v.shots.length} photos` : ''}`}>
+            onClick={() => v.shots.length && setOpen({ y: v, i: 0 })} aria-label={`${v.year}, ${label(v)}: open photos`}>
             {s ? <img src={s.thumb} alt="" loading="lazy" /> : <OnlineArt y={v} />}
             <span className="yd-yr">{v.year}</span>
-            <span className="yd-cap"><b>{label(v)}</b><small>{v.shots.length ? `${v.shots.length} photos →` : v.note}</small></span>
+            <span className="yd-cap"><b>{label(v)}</b><small>{v.note}</small></span>
           </button>
         );
       })}
@@ -209,7 +209,7 @@ const NAMES: Record<K, string> = { now: 'Current', a: 'A', b: 'B', c: 'C', d: 'D
 
 /** The years section, with design options for the client (?yr=a|b|c). */
 export function YearOptions({ years }: { years: Year[] }) {
-  const [k, setK] = useState<K>('a');
+  const [k, setK] = useState<K>('d');
   useEffect(() => {
     const q = new URLSearchParams(location.search).get('yr') as K | null;
     if (q && q in OPTIONS) setK(q);
