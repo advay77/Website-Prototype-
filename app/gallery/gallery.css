@@ -76,3 +76,8 @@
   .mosaic-head h1 { font-size: 1.75rem; }
   .mosaic-head p { font-size: .9rem; }
 }
+
+/* Photo trail over the logo: photos pop up under the pointer, then drop away */
+.mosaic-trail { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.m-trail { position: absolute; left: 0; top: 0; object-fit: cover; border-radius: 4px; background: #13285a;
+  box-shadow: 0 18px 40px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); will-change: transform, opacity; user-select: none; }
