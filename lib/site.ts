@@ -7,7 +7,7 @@ export const HIDDEN_NAV: string[] = [];
 export const NAV: [href: string, label: string, key: string][] = [
   ['/', 'Home', 'home'],
   ['/about', 'About', 'about'],
-  ['/summit', 'Events', 'summit'],
+  ['/events', 'Events', 'events'],
   ['/sponsors', 'Sponsors', 'co'],
   ['/gallery', 'Gallery', 'gallery'],
   ['/contact', 'Contact', 'contact'],
