@@ -218,3 +218,10 @@
   .ev-more-c { min-height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { .ev-live::before, .ev-tick { animation: none; } }
+
+/* Partner strip: same large, coloured logos as the Summit page */
+.ev-logos .marquee .track { gap: 34px; }
+.ev-logos .marquee img { height: 88px; padding: 4px 6px; opacity: .85; filter: grayscale(.6); mix-blend-mode: multiply; }
+.ev-logos .marquee img:hover { opacity: 1; filter: none; }
+.ev-logos p { font-size: .84rem; color: #0a0f1c; font-weight: 600; }
+@media (max-width: 600px) { .ev-logos .marquee img { height: 64px; } }
