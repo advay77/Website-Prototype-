@@ -8,6 +8,7 @@ export const NAV: [href: string, label: string, key: string][] = [
   ['/professionals', 'For Professionals', 'pro'],
   ['/sponsors', 'For Companies', 'co'],
   ['/summit', 'Summit 2027', 'summit'],
+  ['/events', 'Events', 'events'],
   ['/gallery', 'Gallery', 'gallery'],
   ['/about', 'About', 'about'],
   ['/contact', 'Contact', 'contact'],
