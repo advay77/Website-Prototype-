@@ -5,10 +5,11 @@ export const SUMMIT_DATE = '2027-09-21T08:30:00-04:00'; // placeholder until DIS
 export const HIDDEN_NAV: string[] = [];
 
 export const NAV: [href: string, label: string, key: string][] = [
-  ['/professionals', 'For Professionals', 'pro'],
-  ['/sponsors', 'For Companies', 'co'],
-  ['/summit', 'Summit 2027', 'summit'],
-  ['/gallery', 'Gallery', 'gallery'],
+  ['/', 'Home', 'home'],
   ['/about', 'About', 'about'],
+  ['/summit', 'Events', 'summit'],
+  ['/sponsors', 'Sponsors', 'co'],
+  ['/gallery', 'Gallery', 'gallery'],
   ['/contact', 'Contact', 'contact'],
 ];
+// The For Professionals page (/professionals) is kept but not in the menu.
