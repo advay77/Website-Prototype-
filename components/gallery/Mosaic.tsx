@@ -3,19 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GALLERY, thumb } from '@/lib/gallery';
+import { GALLERY, ITEMS, thumb } from '@/lib/gallery';
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-// Magnifier: four tiles near the pointer lift out of the logo as large, sharp
-// photo cards, so each photo is clearly visible. dc/dr pick the tile (relative
-// to the tile under the pointer) whose photo each card shows.
-type Slot = { dc: number; dr: number; x: number; y: number };
-/** The client's pick: a 2 x 2 block of four large photos (x/y in card widths from the pointer). */
-const SLOTS: Slot[] = [
-  { dc: 0, dr: 0, x: -0.54, y: -0.54 }, { dc: 1, dr: 0, x: 0.54, y: -0.54 },
-  { dc: 0, dr: 1, x: -0.54, y: 0.54 }, { dc: 1, dr: 1, x: 0.54, y: 0.54 },
-];
 /** Heading above the logo and a line below it. The client picks one; the preview tries others with ?h=1..5. */
 const N_PHOTOS = '1,000+';
 const HEADS: { top: string; em: string; sub: string }[] = [
@@ -30,14 +21,15 @@ const ramp = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
 /**
  * Every Summit photo, drawn as one tile each, forms the DISCOVER logo.
  * Scrolling dives into the mosaic: the tint falls away, tiles become real
- * photos and the view flies through the logo. At rest, the tiles under the
- * pointer magnify like a dock and lose their tint so the real photos show.
+ * photos and the view flies through the logo. At rest, moving the pointer
+ * leaves a trail of real photos that pop up under it and then drop away.
  */
 export function Mosaic() {
   const root = useRef<HTMLElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const outro = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
+  const trail = useRef<HTMLDivElement>(null);
   const [h, setH] = useState(3);
   useEffect(() => { const q = Number(new URLSearchParams(location.search).get('h')); if (q >= 1 && q <= HEADS.length) setH(q - 1); }, []);
 
@@ -49,21 +41,10 @@ export function Mosaic() {
     const atlas = new Image(), logo = new Image();
     atlas.src = '/assets/gallery/atlas.jpg'; logo.src = '/assets/img/discover-logo.png';
 
-    type Cell = { c: number; r: number; on: boolean; col: string; photo: number; sx: number; sy: number; d: number; lift: number; slot?: Slot };
+    type Cell = { c: number; r: number; on: boolean; col: string; photo: number; sx: number; sy: number; d: number };
     let cells: Cell[] = [], cols = 0, rows = 0, focal = 0, ready = false;
-    // Sharp 360px thumbnails for magnified tiles (the atlas is only 64px a tile).
-    const sharp = new Map<number, HTMLImageElement>();
-    const drawPhoto = (cl: { photo: number; sx: number; sy: number }, X: number, Y: number, S: number) => {
-      let im = sharp.get(cl.photo);
-      if (!im) { im = new Image(); im.src = thumb(cl.photo); im.onload = () => kick(); sharp.set(cl.photo, im); }
-      if (im.complete && im.naturalWidth) {
-        const k = Math.min(im.naturalWidth, im.naturalHeight);
-        ctx.drawImage(im, (im.naturalWidth - k) / 2, (im.naturalHeight - k) / 2, k, k, X, Y, S, S);
-      } else ctx.drawImage(atlas, cl.sx, cl.sy, T, T, X, Y, S, S);
-    };
     const state = { assemble: reduce ? 1 : 0, p: 0 };
-    const ptr = { x: -9999, y: -9999, auto: true, t: 0 };
-    let raf = 0, visible = true;
+    let visible = true;
     let W = 0, H = 0, dpr = 1;
 
     const build = () => {
@@ -82,7 +63,7 @@ export function Mosaic() {
         const j = (r * cols + c) * 4, a = px[j + 3];
         const on = a > 90;
         const photo = on ? (k++ * 37) % N : ((r * cols + c) * 13) % N;
-        cells.push({ c, r, on, col: `rgb(${px[j]},${px[j + 1]},${px[j + 2]})`, photo, sx: (photo % AC) * T, sy: Math.floor(photo / AC) * T, d: Math.random(), lift: 0 });
+        cells.push({ c, r, on, col: `rgb(${px[j]},${px[j + 1]},${px[j + 2]})`, photo, sx: (photo % AC) * T, sy: Math.floor(photo / AC) * T, d: Math.random() });
       }
       // The tiny tagline under the logo turns into grey specks at this size;
       // small islands of tiles become ordinary background photos instead.
@@ -127,23 +108,6 @@ export function Mosaic() {
       const gap = Math.max(0.5, s * 0.08);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = '#081634'; ctx.fillRect(0, 0, W, H);
-      // Magnifier: only while the logo is at rest (not mid-dive).
-      const mag = reduce ? 0 : (1 - ramp(p, 0, 0.04)) * ramp(assemble, 0.85, 1);
-      if (mag > 0 && ptr.auto) { ptr.t += 0.006; ptr.x = W * (0.5 + 0.38 * Math.sin(ptr.t * 1.2)); ptr.y = oy + rows * s * (0.5 + 0.3 * Math.sin(ptr.t * 2.1)); }
-      // Which tiles become cards this frame.
-      const pc = Math.floor((ptr.x - ox) / s), pr = Math.floor((ptr.y - oy) / s);
-      const picked = new Map<number, Slot>();
-      if (mag > 0 && pr >= -1 && pr <= rows && pc >= -1 && pc <= cols) for (const sl of SLOTS) {
-        const c = Math.min(cols - 1, Math.max(0, pc + sl.dc)), r = Math.min(rows - 1, Math.max(0, pr + sl.dr));
-        picked.set(r * cols + c, sl);
-      }
-      const B = W < 600 ? Math.max(64, W * 0.2) : Math.min(230, Math.max(92, Math.min(W, H) * 0.17));
-      // Keep the whole group of cards on screen.
-      let ex = 0, ey = 0;
-      for (const sl of SLOTS) { ex = Math.max(ex, Math.abs(sl.x) + 0.62); ey = Math.max(ey, Math.abs(sl.y) + 0.62); }
-      const ax = clamp(ptr.x, ex * B + 8, W - ex * B - 8), ay = clamp(ptr.y, ey * B + 8, H - ey * B - 8);
-      let moving = false;
-      const lens: { cl: Cell; X: number; Y: number; S: number }[] = [];
       for (let i = 0; i < cells.length; i++) {
         const cl = cells[i];
         // intro: tiles fly in from scattered spots
@@ -152,11 +116,6 @@ export function Mosaic() {
         let x = ox + cl.c * s, y = oy + cl.r * s;
         if (e < 1) { const ang = cl.d * 40, rad = (1 - e) * Math.max(W, H) * 0.7; x += Math.cos(ang) * rad; y += Math.sin(ang) * rad; }
         const X = cx + (x - fx) * z, Y = cy + (y - fy) * z, S = s * z;
-        const sl = picked.get(i);
-        if (sl) cl.slot = sl;
-        const target = sl ? mag : 0;
-        cl.lift += (target - cl.lift) * 0.16; if (Math.abs(target - cl.lift) > 0.003) moving = true; else cl.lift = target;
-        if (cl.lift > 0.005 && cl.slot) lens.push({ cl, X, Y, S });
         if (!cl.on && ghost < 0.01) continue;
         if (X > W || Y > H || X + S < 0 || Y + S < 0) continue;
         const g = gap * z * 0.5;
@@ -164,24 +123,6 @@ export function Mosaic() {
         ctx.drawImage(atlas, cl.sx, cl.sy, T, T, X + g, Y + g, S - g * 2, S - g * 2);
         if (cl.on && tint > 0.01) { ctx.globalAlpha = tint * e; ctx.fillStyle = cl.col; ctx.fillRect(X + g, Y + g, S - g * 2, S - g * 2); }
       }
-      // Cards fly out of their tile to their place by the pointer, and back again when dropped.
-      lens.sort((m, n2) => m.cl.lift - n2.cl.lift);
-      for (const { cl, X, Y, S } of lens) {
-        const sl = cl.slot!, k = cl.lift * cl.lift * (3 - 2 * cl.lift);
-        const size = S + (B - S) * k;
-        const ccx = X + S / 2 + (ax + sl.x * B - X - S / 2) * k, ccy = Y + S / 2 + (ay + sl.y * B - Y - S / 2) * k;
-        const fr = Math.max(1, size * 0.035);
-        ctx.save();
-        ctx.translate(ccx, ccy);
-        ctx.globalAlpha = Math.min(1, 0.3 + k);
-        ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 30 * k; ctx.shadowOffsetY = 12 * k;
-        const w = size + fr * 2, h = size + fr * 2, r = Math.min(16, size * 0.09);
-        ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.fillStyle = '#fff'; ctx.fill(); ctx.shadowColor = 'transparent';
-        ctx.beginPath(); ctx.roundRect(-size / 2, -h / 2 + fr, size, size, Math.max(0, r - fr)); ctx.clip();
-        drawPhoto(cl, -size / 2, -h / 2 + fr, size);
-        ctx.restore();
-      }
-      if (visible && mag > 0 && (ptr.auto || moving)) { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }
       ctx.globalAlpha = 1;
       // The dive ends on a calm navy screen for the closing line (no single photo).
       const fade = ramp(p, 0.4, 0.68);
@@ -199,16 +140,65 @@ export function Mosaic() {
       st = ScrollTrigger.create({ trigger: root.current!, start: 'top top', end: 'bottom bottom', scrub: 0.6, onUpdate: (self) => { state.p = self.progress; draw(); } });
     };
     atlas.onload = go; logo.onload = go;
-    const kick = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+    // Photo trail: as the pointer moves over the logo, real photos pop up under
+    // it one after another, hold for a beat, then drop away.
+    const layer = trail.current!;
+    const deck = ITEMS.map((x) => x.i);
+    for (let i = deck.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    let di = 0, zi = 0, lastX = NaN, lastY = NaN;
+    const loaded = new Set<number>();
+    const preload = () => { for (let k = 0; k < 8; k++) { const id = deck[(di + k) % deck.length]; if (!loaded.has(id)) { loaded.add(id); new Image().src = thumb(id); } } };
+    preload();
+    const trailOn = () => !reduce && ready && state.p < 0.04 && state.assemble > 0.85;
+    const spawn = (x: number, y: number) => {
+      const id = deck[di++ % deck.length]; preload();
+      const it = ITEMS[id];
+      const base = W < 600 ? 120 : Math.min(240, Math.max(150, Math.min(W, H) * 0.22));
+      const w = it.w >= it.h ? base * 1.2 : base * 0.82, h = (w * it.h) / it.w;
+      const el = document.createElement('img');
+      el.className = 'm-trail'; el.src = thumb(id); el.alt = ''; el.draggable = false; el.decoding = 'async';
+      el.style.width = `${w}px`; el.style.height = `${h}px`; el.style.zIndex = String(++zi);
+      layer.appendChild(el);
+      while (layer.childElementCount > 16) { const old = layer.firstElementChild!; gsap.killTweensOf(old); old.remove(); }
+      const rot = gsap.utils.random(-10, 10);
+      gsap.set(el, { x: x - w / 2, y: y - h / 2, rotation: rot, scale: 0.5, opacity: 0 });
+      gsap.timeline({ onComplete: () => el.remove() })
+        .to(el, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.8)' })
+        .to(el, { y: `+=${Math.max(160, H * 0.3)}`, rotation: rot + gsap.utils.random(-22, 22), scale: 0.82, opacity: 0, duration: 0.85, ease: 'power2.in' }, '+=0.5');
+    };
+    const step = () => (W < 600 ? 55 : 85);
     const sec = root.current!;
-    const onMove = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); ptr.auto = false; ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; kick(); };
-    const onLeave = () => { ptr.auto = true; kick(); };
+    const onMove = (e: PointerEvent) => {
+      if (!trailOn()) { lastX = NaN; return; }
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      if (Number.isNaN(lastX)) { lastX = x; lastY = y; spawn(x, y); return; }
+      const d = Math.hypot(x - lastX, y - lastY);
+      if (d < step()) return;
+      // fill in fast sweeps so the trail stays continuous
+      const n2 = Math.min(3, Math.floor(d / step()));
+      for (let k = 1; k <= n2; k++) spawn(lastX + ((x - lastX) * k) / n2, lastY + ((y - lastY) * k) / n2);
+      lastX = x; lastY = y;
+    };
+    const onLeave = () => { lastX = NaN; };
     sec.addEventListener('pointermove', onMove); sec.addEventListener('pointerleave', onLeave);
-    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); });
+    // Touch screens have no hover, so the trail draws itself along a slow loop.
+    let auto: ReturnType<typeof setTimeout> | undefined, t = 0;
+    if (matchMedia('(hover: none)').matches) {
+      const tick = () => {
+        if (visible && trailOn()) {
+          t += 0.35;
+          const s0 = Math.min((W * 0.9) / cols, (H * 0.62) / rows);
+          spawn(W * (0.5 + 0.32 * Math.sin(t * 0.9)), H / 2 + rows * s0 * 0.32 * Math.sin(t * 1.7));
+        }
+        auto = setTimeout(tick, 520);
+      };
+      auto = setTimeout(tick, 2600);
+    }
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; });
     io.observe(sec);
     const onResize = () => { build(); size(); draw(); };
     addEventListener('resize', onResize);
-    return () => { st?.kill(); io.disconnect(); cancelAnimationFrame(raf); sec.removeEventListener('pointermove', onMove); sec.removeEventListener('pointerleave', onLeave); removeEventListener('resize', onResize); gsap.killTweensOf(state); };
+    return () => { st?.kill(); io.disconnect(); clearTimeout(auto); gsap.killTweensOf(layer.children); layer.replaceChildren(); sec.removeEventListener('pointermove', onMove); sec.removeEventListener('pointerleave', onLeave); removeEventListener('resize', onResize); gsap.killTweensOf(state); };
   }, []);
 
   return (
@@ -219,6 +209,7 @@ export function Mosaic() {
           <p>{HEADS[h].sub}</p>
         </div>
         <canvas ref={cv} className="mosaic-cv" aria-hidden="true" />
+        <div ref={trail} className="mosaic-trail" aria-hidden="true" />
         <div ref={outro} className="mosaic-outro">
           <b>Now explore every one of them.</b>
           <span>Drag the wall below in any direction ↓</span>
