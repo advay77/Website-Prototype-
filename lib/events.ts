@@ -6,6 +6,8 @@
  * - `registerUrl`: if set, Register goes there; if empty, the on-page form
  *   opens an email to info@discover-org.us with the details filled in.
  * - `tbc: true` shows "Speaker to be announced" / "Provisional date" labels.
+ * - `dateTba: true` hides the day and time (shows "Date TBA") and the calendar button,
+ *   for events whose date is not confirmed yet. `start` then only sets the order.
  */
 
 export type Speaker = { name: string; title: string; org: string; photo?: string };
@@ -25,6 +27,7 @@ export type EventItem = {
   href?: string;
   registerUrl?: string;
   tbc?: boolean;
+  dateTba?: boolean;
 };
 
 export const EMAIL = 'info@discover-org.us';
@@ -65,9 +68,10 @@ export const UPCOMING: EventItem[] = [
     title: 'DISCOVER Summit 2027 · 11th annual',
     start: '2027-09-21T08:30:00-04:00',
     minutes: 600,
-    where: 'New York, NY',
+    where: '',
     blurb: 'Two days of keynotes, executive panels, a career fair and the DISCOVER Gala, with 100+ supply chain leaders in the room.',
     href: '/summit',
+    dateTba: true,
   },
 ];
 

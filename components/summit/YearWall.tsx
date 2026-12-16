@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Lightbox } from './Lightbox';
 import type { Year } from '@/lib/years';
 
@@ -17,7 +17,11 @@ const label = (y: Year) => (y.virtual ? 'Online' : y.city);
 export function YearWall({ years }: { years: Year[] }) {
   const [hot, setHot] = useState<number | null>(null);
   const [k, setK] = useState(0);
-  const [open, setOpen] = useState<{ y: Year; i: number } | null>(null);
+  // One viewer across every year: after the last photo of 2017 it moves on to
+  // 2018, and so on, instead of looping inside the year that was opened.
+  const all = useMemo(() => years.flatMap((v) => v.shots.map((s, j) => ({ name: s.src, alt: s.alt, src: s.src, label: `${v.year} · ${label(v)} · ${j + 1} / ${v.shots.length}` }))), [years]);
+  const first = useMemo(() => { let n = 0; return years.map((v) => { const at = n; n += v.shots.length; return at; }); }, [years]);
+  const [open, setOpen] = useState<number | null>(null);
 
   useEffect(() => {
     if (hot === null || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -36,7 +40,7 @@ export function YearWall({ years }: { years: Year[] }) {
             className={`yd-t${shots.length ? '' : ' virtual'}`}
             onMouseEnter={() => { setHot(i); setK(0); }}
             onMouseLeave={() => setHot(null)}
-            onClick={() => shots.length && setOpen({ y: v, i: at })}
+            onClick={() => shots.length && setOpen(first[i] + at)}
             aria-label={`${v.year}, ${label(v)}${shots.length ? ': open photos' : ''}`}
           >
             {shots.length ? (
@@ -51,14 +55,7 @@ export function YearWall({ years }: { years: Year[] }) {
           </button>
         );
       })}
-      {open && (
-        <Lightbox
-          items={open.y.shots.map((s) => ({ name: s.src, alt: s.alt, src: s.src }))}
-          index={open.i}
-          onChange={(i) => setOpen({ y: open.y, i })}
-          onClose={() => setOpen(null)}
-        />
-      )}
+      {open !== null && <Lightbox items={all} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
     </div>
   );
 }

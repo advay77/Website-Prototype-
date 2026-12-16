@@ -95,7 +95,7 @@ export default function EventsPage() {
           </div>
 
           <div className="ev-hosts reveal">
-            <div className="ev-hosts-h"><b>Hosted by DISCOVER’s leadership</b><span>Supply chain leaders from the companies below run every event.</span></div>
+            <div className="ev-hosts-h"><b>Meet DISCOVER’s leadership</b><span>Volunteer leaders from our partner companies who guide DISCOVER. <a href="/about#leaders" style={{ color: 'var(--blue)' }}>More about our leadership →</a></span></div>
             <div className="ev-hosts-row">
               {LEADERS.map((l) => (
                 <div key={l.name} className="ev-host"><img src={l.photo} alt="" /><b>{l.name}</b><span>{l.title ? `${l.title} · ` : ''}{l.org}</span></div>
@@ -195,7 +195,7 @@ export default function EventsPage() {
         <div className="wrap ev-more-grid">
           <Link href="/summit" className="ev-more-c big reveal">
             <img src="/assets/img/IMG_2540.jpg" alt="" />
-            <div><span className="tag">September 2027 · New York</span><h3>DISCOVER Summit 2027</h3><p>Two days, 100+ leaders, the career fair and the Gala.</p><span className="btn btn-white">Get your pass <span className="arr">→</span></span></div>
+            <div><span className="tag">2027 · Date and venue coming soon</span><h3>DISCOVER Summit 2027</h3><p>Two days, 100+ leaders, the career fair and the Gala.</p><span className="btn btn-white">Get your pass <span className="arr">→</span></span></div>
           </Link>
           <a href="mailto:info@discover-org.us?subject=Host%20a%20Career%20Chat" className="ev-more-c reveal">
             <span className="tag">For companies</span><h3>Host a Career Chat</h3><p>Put one of your leaders in the chair and your brand in front of tomorrow’s supply chain talent.</p><b>Talk to us →</b>

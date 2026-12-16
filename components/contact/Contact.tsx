@@ -64,7 +64,7 @@ function Postcard() {
 
         <form className="postcard" onSubmit={submit}>
           <div className="pc-stamp" aria-hidden="true"><img src="/assets/img/discover-logo.png" alt="" /><span>2027</span></div>
-          <div className="pc-postmark" aria-hidden="true">NEW YORK · SEPT 2027 · NEW YORK · SEPT 2027 ·</div>
+          <div className="pc-postmark" aria-hidden="true">DISCOVER · SUMMIT 2027 · DISCOVER · SUMMIT 2027 ·</div>
           {sent ? <Sent onBack={() => setSent(false)} /> : (
             <div className="pc-grid">
               <div className="pc-msg">

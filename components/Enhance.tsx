@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { SUMMIT_DATE } from '@/lib/site';
+import { SUMMIT_DATE, SUMMIT_DATE_CONFIRMED } from '@/lib/site';
 
 /**
  * The prototype's page interactions (scroll reveal, countdown, demo forms,
@@ -34,7 +34,7 @@ export function Enhance() {
       const v: Record<string, number> = { days: Math.floor(d / 864e5), hrs: Math.floor(d / 36e5) % 24, min: Math.floor(d / 6e4) % 60, sec: Math.floor(d / 1e3) % 60 };
       document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => (el.textContent = String(v[el.dataset.count!]).padStart(2, '0')));
     };
-    if (document.querySelector('[data-count]')) {
+    if (SUMMIT_DATE_CONFIRMED && document.querySelector('[data-count]')) {
       tick();
       const id = setInterval(tick, 1000);
       cleanups.push(() => clearInterval(id));

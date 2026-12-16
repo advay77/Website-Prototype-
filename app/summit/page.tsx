@@ -21,7 +21,7 @@ import './summit.css';
 export const metadata: Metadata = {
   title: 'DISCOVER Summit 2027 · 11th annual supply chain leadership summit',
   description:
-    'Two days, 100+ supply chain leaders and the DISCOVER Gala. Get your Summit Pass, bring your team or sponsor the 11th annual DISCOVER Summit, September 2027 in New York.',
+    'Two days, 100+ supply chain leaders and the DISCOVER Gala. Get your Summit Pass, bring your team or sponsor the 11th annual DISCOVER Summit in 2027. Date and venue to be announced.',
 };
 
 const DAYS = [
@@ -120,7 +120,7 @@ const LOGOS = [
 
 
 const FAQ: [string, React.ReactNode][] = [
-  ['Where is the Summit held?', 'In New York, in September 2027. The venue and the discounted hotel room block are announced with the 2027 details.'],
+  ['Where and when is the Summit held?', 'The 2027 date and venue are being confirmed. They are announced together with the discounted hotel room block; subscribe to the DISCOVER dispatch to hear first.'],
   ['Who is the Summit for?', 'Supply chain professionals at every stage, from students and early-career talent to directors and executives, across pharma, consumer goods, retail, consulting and academia.'],
   ["What's included in my pass?", 'Both Summit days, all meals, the DISCOVER Gala, the career fair and workshops.'],
   ['Can I bring a guest to the Gala only?', "Yes. Gala guest passes are $49 for people who aren't attending the Summit sessions."],
@@ -151,7 +151,7 @@ export default function SummitPage() {
             <div><small>EDITION</small><b><CountUp to={11} /><sup>th</sup></b><span>annual Summit since 2017</span></div>
             <div><small>ATTENDEES</small><b><CountUp to={100} /><sup>+</sup></b><span>senior and rising supply chain leaders</span></div>
             <div><small>FORMAT</small><b><CountUp to={2} /><sup>days</sup></b><span>keynotes, panels, career fair, workshops</span></div>
-            <div className="s-cd"><small>THE SUMMIT STARTS IN</small><b data-count="days">00</b><span>days · early-bird pricing open now</span></div>
+            <div className="s-cd"><small>2027 SUMMIT</small><b>TBA</b><span>date and venue announced soon</span></div>
           </div>
         </div>
       </section>

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { NAV, HIDDEN_NAV } from '@/lib/site';
+import { NAV, HIDDEN_NAV, SUMMIT_WHEN } from '@/lib/site';
 
 export function Header() {
   const path = usePathname();
@@ -12,8 +12,8 @@ export function Header() {
   return (
     <>
       <div className="announce">
-        <b>DISCOVER Summit 2027</b> · 11th annual · September 2027, New York · Early-bird passes open
-        <Link href="/summit#tickets">Get your pass</Link>
+        <b>DISCOVER Summit 2027</b> · 11th annual · {SUMMIT_WHEN}
+        <Link href="/summit">Learn more</Link>
       </div>
       <header className={`site${open ? ' open' : ''}`}>
         <div className="wrap">

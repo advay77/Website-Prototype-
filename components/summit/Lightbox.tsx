@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 
-export type Shot = { name: string; alt: string; src?: string };
+export type Shot = { name: string; alt: string; src?: string; label?: string };
 
 /** Full-screen photo viewer: arrows, Esc, swipe. */
 export function Lightbox({ items, index, onChange, onClose }: { items: Shot[]; index: number; onChange: (i: number) => void; onClose: () => void }) {
@@ -27,7 +27,7 @@ export function Lightbox({ items, index, onChange, onClose }: { items: Shot[]; i
       <button className="lb-btn lb-prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }}>‹</button>
       <button className="lb-btn lb-next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }}>›</button>
       <button className="lb-close" aria-label="Close" onClick={onClose}>×</button>
-      <span className="lb-count">{index + 1} / {items.length}</span>
+      <span className="lb-count">{it.label ?? `${index + 1} / ${items.length}`}</span>
     </div>
   );
 }

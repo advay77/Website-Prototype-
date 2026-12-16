@@ -27,7 +27,7 @@ async function render(name: string, title: string, company: string, pass: string
   g.fillStyle = '#fff'; g.font = '700 72px Inter, system-ui, sans-serif';
   g.fillText('DISCOVER', 80, 205); g.fillText('Summit 2027', 80, 285);
   g.fillStyle = '#c8d4f2'; g.font = '500 32px Inter, system-ui, sans-serif';
-  g.fillText('September 2027', 80, 345); g.fillText('New York', 80, 390);
+  g.fillText('11th annual', 80, 345); g.fillText('Date coming soon', 80, 390);
 
   // badge
   g.save(); g.translate(830, 700); g.rotate(-0.06);
@@ -42,7 +42,7 @@ async function render(name: string, title: string, company: string, pass: string
   const fit = (t: string, max: number, px: number, weight = 700) => { let p = px; do { g.font = `${weight} ${p}px Inter, system-ui, sans-serif`; p -= 2; } while (g.measureText(t).width > max && p > 18); };
   g.fillStyle = '#0f1b33'; fit(name || 'Your Name', W - 64, 44); g.fillText(name || 'Your Name', x + 32, y + 340);
   g.fillStyle = '#5a677d'; fit([title, company].filter(Boolean).join(' · ') || 'Title · Company', W - 64, 22, 500); g.fillText([title, company].filter(Boolean).join(' · ') || 'Title · Company', x + 32, y + 378);
-  g.fillStyle = '#0a72ba'; g.font = '600 18px ui-monospace, monospace'; g.fillText('SUMMIT 2027', x + 32, y + 430); g.textAlign = 'right'; g.fillText('SEPT · NY', x + W - 32, y + 430); g.textAlign = 'left';
+  g.fillStyle = '#0a72ba'; g.font = '600 18px ui-monospace, monospace'; g.fillText('SUMMIT 2027', x + 32, y + 430); g.textAlign = 'right'; g.fillText('11TH ANNUAL', x + W - 32, y + 430); g.textAlign = 'left';
   for (let i = 0, bx = x + 32; bx < x + W - 36; i++) { const w = [3, 2, 5, 2, 4, 3][i % 6]; g.fillStyle = '#0f1b33'; g.fillRect(bx, y + 450, w, 70); bx += w + [3, 4, 2, 5, 3][i % 5]; }
   g.fillStyle = '#22398a'; g.font = '800 22px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText(pass.toUpperCase(), 0, y + 562);
   g.restore();
@@ -107,7 +107,7 @@ export function SummitPass() {
               <img src="/assets/img/discover-logo.png" alt="DISCOVER Supply Chain" />
               <b className="pass-name">{name || 'Your Name'}</b>
               <span className="pass-role">{[title, company].filter(Boolean).join(' · ') || 'Title · Company'}</span>
-              <div className="pass-meta"><span>SUMMIT 2027</span><span>SEPT · NY</span></div>
+              <div className="pass-meta"><span>SUMMIT 2027</span><span>11TH ANNUAL</span></div>
               <div className="pass-code" />
               <div className="pass-type" key={pass}>{pass}</div>
             </div>

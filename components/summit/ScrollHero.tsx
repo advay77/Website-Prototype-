@@ -47,7 +47,7 @@ export function ScrollHero() {
           <div className="sh-intro">
             <h1>The future of supply chain starts <em>with connection.</em></h1>
             <p className="lead">Join emerging talent, industry leaders and organizations shaping the next generation of supply chain leadership.</p>
-            <div className="chips s-chips"><span>September 2027</span><span>New York · venue soon</span></div>
+            <div className="chips s-chips"><span>2027 · 11th annual</span><span>Date and venue coming soon</span></div>
             <div className="ctas">
               <a className="btn btn-primary" href="#tickets">Register for the Summit <span className="arr">→</span></a>
               <Link className="btn btn-ghost s-ghost" href="/sponsors">Explore sponsorship</Link>

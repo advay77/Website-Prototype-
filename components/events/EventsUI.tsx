@@ -56,7 +56,7 @@ export function EventList() {
           const { day, mon } = dayMonth(e.start);
           return (
             <li key={e.id} className="ev-row">
-              <div className="ev-date"><b>{day}</b><span>{mon}</span></div>
+              <div className="ev-date">{e.dateTba ? <><b style={{ fontSize: '1.3rem' }}>{new Date(e.start).getFullYear()}</b><span>TBA</span></> : <><b>{day}</b><span>{mon}</span></>}</div>
               <div className="ev-main">
                 <div className="ev-meta">
                   <span className={`ev-chip ${e.kind}`}>{e.kind === 'webinar' ? 'Webinar · free' : 'In person'}</span>
@@ -64,13 +64,13 @@ export function EventList() {
                 </div>
                 <h3>{e.title}</h3>
                 <p>{e.blurb}</p>
-                <div className="ev-when">{fmtDate(e.start)}{e.kind === 'webinar' ? ` · ${fmtTime(e.start)}` : ''} · {e.where}{e.tbc ? ' · provisional date' : ''}</div>
+                <div className="ev-when">{e.dateTba ? (e.where ? 'Date to be announced' : 'Date and venue to be announced') : fmtDate(e.start)}{!e.dateTba && e.kind === 'webinar' ? ` · ${fmtTime(e.start)}` : ''}{e.where ? ` · ${e.where}` : ''}{e.tbc ? ' · provisional date' : ''}</div>
               </div>
               <div className="ev-act">
                 {e.href ? <a className="btn btn-primary" href={e.href}>Details <span className="arr">→</span></a>
                   : e.kind === 'webinar' ? <a className="btn btn-primary" href={e.registerUrl || `#register`} data-ev={e.id}>Register free <span className="arr">→</span></a>
                   : <a className="btn btn-ghost" href={`#register`} data-ev={e.id}>Notify me</a>}
-                <button className="ev-cal" onClick={() => addToCalendar(e)}>+ Add to calendar</button>
+                {!e.dateTba && <button className="ev-cal" onClick={() => addToCalendar(e)}>+ Add to calendar</button>}
               </div>
             </li>
           );
