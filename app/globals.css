@@ -329,9 +329,10 @@ header.site .logo img { height: 48px; }
 @media (max-width: 980px) { .announce { font-size: .76rem; } }
 
 /* Small phones */
-.nav-cta { display: none; }
+.nav-cta, nav.main .nav-login { display: none; }
 .faq summary { min-height: 44px; align-items: center; gap: 16px; }
 @media (max-width: 980px) {
+  header.site.open nav.main .nav-login { display: block; }
   header.site.open nav.main .nav-cta { display: inline-flex; justify-content: center; margin-top: 6px; color: #fff; }
   header.site.open nav.main a { padding: 10px 0; }
   .stats small { font-size: .72rem; }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { NAV, HIDDEN_NAV, SUMMIT_WHEN } from '@/lib/site';
+import { NAV, HIDDEN_NAV, SUMMIT_WHEN, MEMBER_LOGIN_URL } from '@/lib/site';
 
 export function Header() {
   const path = usePathname();
@@ -26,10 +26,11 @@ export function Header() {
                 {label}
               </Link>
             ))}
+            <a className="nav-login" href={MEMBER_LOGIN_URL} target="_blank" rel="noopener">Member login</a>
             <Link className="btn btn-primary nav-cta" href="/summit#tickets">Get Summit pass →</Link>
           </nav>
           <div className="head-cta">
-            <a className="login" href="mailto:info@discover-org.us?subject=Member%20access">Member login</a>
+            <a className="login" href={MEMBER_LOGIN_URL} target="_blank" rel="noopener">Member login</a>
             <Link className="btn btn-primary" href="/summit#tickets">
               Get Summit pass <span className="arr">→</span>
             </Link>
