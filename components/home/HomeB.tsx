@@ -1,11 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { BOARD, ADVISORY, PROGRAMS, VOICES, person, logo } from '@/lib/home-data';
-import { Count, OptionSwitcher, reduced } from './shared';
+import { BOARD, MEMBERS, ADVISORY, PROGRAMS, VOICES, person, logo, type Person } from '@/lib/home-data';
+import { LiveHero } from './LiveHero';
+import { Count, OptionSwitcher, useInView, reduced } from './shared';
 import './home-b.css';
 
-/** The statement that lights up word by word as you scroll. Logo tokens render as chips. */
+/**
+ * Option B, "The Room". Live hero, then a pinned statement that lights up word
+ * by word, two rows of leaders drifting in opposite directions, real Summit
+ * clips and programs that wipe into view.
+ */
+
 const STATEMENT: (string | { logo: string; n: string })[] = [
   'Every', 'year,', 'supply', 'chain', 'leaders', 'from',
   { logo: 'jj.png', n: 'Johnson & Johnson' }, { logo: 'pfizer.png', n: 'Pfizer' }, { logo: 'WM_Logo.png', n: 'Walmart' },
@@ -13,29 +19,53 @@ const STATEMENT: (string | { logo: string; n: string })[] = [
   'and', '20', 'more', 'companies', 'and', 'universities', 'meet', 'in', 'one', 'room', 'to', 'grow', 'the', 'next', 'generation', 'of', 'leaders.',
 ];
 
-/** Lights words as the section scrolls past the middle of the screen. */
+/** The section is tall; its content sticks while the words light up with scroll. */
 function Statement() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [lit, setLit] = useState(0);
+  const [k, setK] = useState(0);
   useEffect(() => {
-    if (reduced()) { setLit(STATEMENT.length); return; }
+    if (reduced()) { setLit(STATEMENT.length); setK(1); return; }
     const onScroll = () => {
       const r = ref.current!.getBoundingClientRect();
-      const vh = innerHeight;
-      const k = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.1)));
-      setLit(Math.round(k * STATEMENT.length * 1.15));
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      setK(p);
+      setLit(Math.round(Math.min(1, p * 1.25) * STATEMENT.length));
     };
     onScroll();
     addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    addEventListener('resize', onScroll);
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
   }, []);
   return (
-    <div ref={ref} className="hb-statement" aria-label={STATEMENT.map((w) => (typeof w === 'string' ? w : w.n)).join(' ')}>
-      {STATEMENT.map((w, i) => (
-        <span key={i} className={i < lit ? 'lit' : ''} aria-hidden="true">
-          {typeof w === 'string' ? w : <i className="hb-chip"><img src={logo(w.logo)} alt="" /></i>}
-        </span>
-      ))}
+    <section ref={ref} className="hb-say">
+      <div className="hb-say-stick">
+        <div className="wrap">
+          <div className="hb-statement" aria-label={STATEMENT.map((w) => (typeof w === 'string' ? w : w.n)).join(' ')}>
+            {STATEMENT.map((w, i) => (
+              <span key={i} className={i < lit ? 'lit' : ''} aria-hidden="true">
+                {typeof w === 'string' ? w : <i className="hb-chip"><img src={logo(w.logo)} alt="" /></i>}
+              </span>
+            ))}
+          </div>
+          <div className="hb-say-bar"><i style={{ transform: `scaleX(${k})` }} /></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Row({ list, label, reverse }: { list: Person[]; label: (p: Person) => string; reverse?: boolean }) {
+  return (
+    <div className={`hb-row${reverse ? ' rev' : ''}`}>
+      <div className="hb-row-track">
+        {[0, 1].map((copy) => list.map((p) => (
+          <article className="hb-card" key={`${copy}-${p.n}`} aria-hidden={copy === 1 || undefined}>
+            <img src={person(p.img)} alt={copy ? '' : p.n} loading="lazy" />
+            <div><b>{p.n}</b><span>{label(p)}</span><em>{p.o}</em></div>
+          </article>
+        )))}
+      </div>
     </div>
   );
 }
@@ -47,65 +77,30 @@ function Voice({ src, poster }: { src: string; poster: string }) {
   return (
     <div className="hb-voice" onMouseEnter={play} onMouseLeave={stop} onFocus={play} onBlur={stop} tabIndex={0}>
       <video ref={v} src={src} poster={poster} muted loop playsInline preload="none" aria-label="Summit attendee clip" />
+      <span className="hb-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z" /></svg></span>
     </div>
   );
 }
 
 export function HomeB() {
-  const [up, setUp] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setUp(true), 100); return () => clearTimeout(t); }, []);
-  const leaders = [...BOARD, ...ADVISORY.slice(0, 5)];
-  const rail = useRef<HTMLDivElement>(null);
-  const nudge = (d: number) => rail.current?.scrollBy({ left: d * rail.current.clientWidth * 0.8, behavior: 'smooth' });
+  const [progRef, progOn] = useInView<HTMLDivElement>(0.15);
+  const second = [...ADVISORY, ...MEMBERS].filter((p, i, a) => a.findIndex((q) => q.n === p.n) === i);
 
   return (
     <div className="hb">
-      <section className={`hb-hero${up ? ' up' : ''}`}>
-        <video className="hb-film" autoPlay muted loop playsInline poster="/assets/video/hero-poster.jpg" aria-hidden="true">
-          <source src="/assets/video/hero.webm" type="video/webm" />
-          <source src="/assets/video/hero.mp4" type="video/mp4" />
-        </video>
-        <div className="hb-shade" aria-hidden="true" />
-        <div className="wrap hb-hero-in">
-          <h1>
-            <span><i>Ten years.</i></span>
-            <span><i>One room.</i></span>
-            <span><i>Every part of the supply chain.</i></span>
-          </h1>
-          <div className="hb-hero-foot">
-            <p>DISCOVER is the not-for-profit network where supply chain professionals grow and companies build their next leaders.</p>
-            <div className="hb-ctas">
-              <a className="btn btn-white" href="/professionals">I&apos;m a professional</a>
-              <a className="btn hb-btn-glass" href="/sponsors">I represent a company</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="hb-say">
-        <div className="wrap"><Statement /></div>
-      </section>
+      <LiveHero />
+      <Statement />
 
       <section className="hb-leaders">
         <div className="wrap hb-head">
+          <h2>Led by the people who do the work.</h2>
           <div>
-            <h2>Led by the people who do the work.</h2>
-            <p>Our Board and Advisory Council run supply chains at the companies you know. They volunteer their time to grow the next generation.</p>
-          </div>
-          <div className="hb-arrows">
-            <button type="button" onClick={() => nudge(-1)} aria-label="Previous leaders"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 6l-6 6 6 6" /></svg></button>
-            <button type="button" onClick={() => nudge(1)} aria-label="More leaders"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 6l6 6-6 6" /></svg></button>
+            <p>Our Board, Member Partners and Advisory Council lead supply chains at the companies you know. They volunteer their time to grow the next generation.</p>
+            <a className="hb-link" href="/about#leaders">Meet all our leaders</a>
           </div>
         </div>
-        <div className="hb-rail" ref={rail}>
-          {leaders.map((p) => (
-            <article className="hb-card" key={p.n}>
-              <img src={person(p.img)} alt={p.n} loading="lazy" />
-              <div><b>{p.n}</b><span>{p.r ?? (BOARD.includes(p) ? 'Board of Directors' : 'Advisory Council')}</span><em>{p.o}</em></div>
-            </article>
-          ))}
-          <a className="hb-card hb-more" href="/about#leaders"><b>Meet all our leaders</b><span>Board, Member Partners and Advisory Council</span></a>
-        </div>
+        <Row list={BOARD} label={(p) => p.r ?? 'Board of Directors'} />
+        <Row list={second} label={(p) => (ADVISORY.includes(p) ? 'Advisory Council' : 'Member Partner')} reverse />
       </section>
 
       <section className="hb-numbers">
@@ -130,12 +125,15 @@ export function HomeB() {
 
       <section className="hb-programs">
         <div className="wrap">
-          <h2>One network, all year.</h2>
-          <div className="hb-prog-grid">
-            {PROGRAMS.map((p) => (
-              <a key={p.t} href={p.href} className="hb-prog">
-                <img src={p.img} alt="" loading="lazy" />
-                <div><h3>{p.t}</h3><p>{p.d}</p><span>{p.when}</span></div>
+          <div className="hb-head">
+            <h2>One network, all year.</h2>
+            <p>The Summit is the big moment. Chats, workstreams and the talent network keep the community meeting in between.</p>
+          </div>
+          <div ref={progRef} className={`hb-prog-grid${progOn ? ' on' : ''}`}>
+            {PROGRAMS.map((p, i) => (
+              <a key={p.t} href={p.href} className="hb-prog" style={{ ['--i' as string]: i }}>
+                <div className="hb-prog-img"><img src={p.img} alt="" loading="lazy" /></div>
+                <h3>{p.t}</h3><p>{p.d}</p><span>{p.when}</span>
               </a>
             ))}
           </div>
@@ -144,8 +142,8 @@ export function HomeB() {
 
       <section className="hb-end">
         <div className="wrap hb-end-grid">
-          <a href="/professionals" className="hb-end-card"><h3>Grow your career</h3><p>Meet leaders from 25+ companies. Membership from $99 a year.</p></a>
-          <a href="/sponsors" className="hb-end-card"><h3>Build your pipeline</h3><p>Put your leaders on stage and meet emerging talent. Partnerships from $3,000.</p></a>
+          <a href="/professionals" className="hb-end-card"><h3>Grow your career</h3><p>Meet leaders from 25+ companies. Membership from $99 a year.</p><span className="hb-link">Explore membership</span></a>
+          <a href="/sponsors" className="hb-end-card"><h3>Build your pipeline</h3><p>Put your leaders on stage and meet emerging talent. Partnerships from $3,000.</p><span className="hb-link">Why partner with us</span></a>
           <div className="hb-end-card hb-summit"><h3>Summit 2027</h3><p>Our 11th annual Summit. Date and venue to be announced.</p><a className="btn btn-white" href="/summit">See the Summit</a></div>
         </div>
       </section>

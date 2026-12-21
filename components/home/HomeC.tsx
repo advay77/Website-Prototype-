@@ -1,11 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BOARD, MEMBERS, ADVISORY, ORGS, DECADE, person, logo, type Person } from '@/lib/home-data';
+import { LiveHero } from './LiveHero';
 import { Count, OptionSwitcher, useInView, reduced } from './shared';
 import './home-c.css';
 
-/* ---------- Hero network: DISCOVER at the centre, the Board around it, their companies outside ---------- */
+/**
+ * Option C, "The Network". Live hero, then an interactive map of DISCOVER, its
+ * Board and partner companies that highlights one leader at a time, logos by
+ * industry, leader tabs and a year-at-a-glance strip.
+ */
+
+/* ---------- Network map ---------- */
 
 const RING_LOGOS = ['Johnson & Johnson', 'Pfizer', 'Walmart', 'Merck', 'Hershey', 'Gartner', 'BCG', 'Rutgers', 'EY', 'Penn State', 'Bristol Myers Squibb', 'GEP'];
 const polar = (i: number, n: number, r: number, off = 0) => {
@@ -14,46 +21,82 @@ const polar = (i: number, n: number, r: number, off = 0) => {
 };
 const people = BOARD.map((p, i) => ({ p, xy: polar(i, BOARD.length, 29) }));
 const orgs = RING_LOGOS.map((n, i) => ({ o: ORGS.find((x) => x.n === n)!, xy: polar(i, RING_LOGOS.length, 45, 0.26) }));
+const linkOf = (p: Person) => orgs.findIndex((o) => o.o.n === p.o);
 
-function NetworkMap() {
-  const [live, setLive] = useState(false);
-  const [hover, setHover] = useState<number | null>(null);
-  useEffect(() => { const t = setTimeout(() => setLive(true), reduced() ? 0 : 150); return () => clearTimeout(t); }, []);
-  const linkOf = (p: Person) => orgs.findIndex((o) => o.o.n === p.o);
-  const hot = hover === null ? -1 : linkOf(BOARD[hover]);
+function Network() {
+  const [ref, on] = useInView<HTMLDivElement>(0.3);
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
+
+  // Walk through the Board on its own until the visitor points at someone.
+  useEffect(() => {
+    if (!on || held || reduced()) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % BOARD.length), 2600);
+    return () => clearInterval(id);
+  }, [on, held]);
+
+  const p = BOARD[active];
+  const j = linkOf(p);
+  const pick = (i: number) => { setActive(i); setHeld(true); };
 
   return (
-    <div className={`hc-map${live ? ' live' : ''}${hover !== null ? ' focus' : ''}`}>
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        {orgs.map(({ xy }, i) => <line key={`o${i}`} className="spoke" x1="50" y1="50" x2={xy[0]} y2={xy[1]} style={{ ['--i' as string]: i }} />)}
-        {people.map(({ p, xy }, i) => {
-          const j = linkOf(p);
-          return (
-            <g key={p.n} className={hover === i ? 'hot' : ''}>
-              <line className="tie" pathLength={1} x1="50" y1="50" x2={xy[0]} y2={xy[1]} style={{ ['--i' as string]: i }} />
-              {j >= 0 && <line className="job" x1={xy[0]} y1={xy[1]} x2={orgs[j].xy[0]} y2={orgs[j].xy[1]} />}
-            </g>
-          );
-        })}
-      </svg>
-      <div className="hc-core"><img src="/assets/img/discover-logo.png" alt="DISCOVER" /></div>
-      {orgs.map(({ o, xy }, i) => (
-        <div key={o.n} className={`hc-org${i === hot ? ' hot' : ''}`} style={{ left: `${xy[0]}%`, top: `${xy[1]}%`, ['--i' as string]: i }}>
-          <img src={logo(o.f)} alt={o.n} />
+    <section className="hc-net">
+      <div className="wrap hc-net-grid">
+        <div className="hc-net-copy">
+          <h2>Where supply chain leaders meet.</h2>
+          <p>DISCOVER sits between the people who run supply chains and the companies, universities and students around them. Our Board alone spans pharma, consumer goods, retail and consulting.</p>
+          <div className="hc-spot" aria-live="polite">
+            <img key={p.n} src={person(p.img)} alt="" />
+            <div key={`t${p.n}`}>
+              <b>{p.n}</b>
+              <span>{p.r ?? 'Board of Directors'}</span>
+              <em>{p.o}</em>
+            </div>
+            {j >= 0 && <img key={`l${p.n}`} className="hc-spot-logo" src={logo(orgs[j].o.f)} alt={orgs[j].o.n} />}
+          </div>
+          <div className="hc-dots" role="group" aria-label="Board members">
+            {BOARD.map((b, i) => <button key={b.n} type="button" className={i === active ? 'on' : ''} aria-label={b.n} aria-pressed={i === active} onClick={() => pick(i)} />)}
+          </div>
         </div>
-      ))}
-      {people.map(({ p, xy }, i) => (
-        <button key={p.n} type="button" className={`hc-node${hover === i ? ' hot' : ''}`} style={{ left: `${xy[0]}%`, top: `${xy[1]}%`, ['--i' as string]: i }}
-          onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} onBlur={() => setHover(null)}>
-          <img src={person(p.img)} alt="" />
-          <span><b>{p.n}</b>{p.r ? `${p.r}, ` : ''}{p.o}</span>
-        </button>
-      ))}
-    </div>
+
+        <div ref={ref} className={`hc-map${on ? ' live' : ''}`} onMouseLeave={() => setHeld(false)}>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="hcGlow"><stop offset="0" stopColor="#5cb8f0" stopOpacity=".35" /><stop offset="1" stopColor="#5cb8f0" stopOpacity="0" /></radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="40" fill="url(#hcGlow)" className="hc-glow" />
+            <circle cx="50" cy="50" r="29" className="ring" />
+            <circle cx="50" cy="50" r="45" className="ring" />
+            {orgs.map(({ xy }, i) => <line key={`o${i}`} className="spoke" x1="50" y1="50" x2={xy[0]} y2={xy[1]} style={{ ['--i' as string]: i }} />)}
+            {people.map(({ xy }, i) => <line key={`t${i}`} className={`tie${i === active ? ' hot' : ''}`} pathLength={1} x1="50" y1="50" x2={xy[0]} y2={xy[1]} style={{ ['--i' as string]: i }} />)}
+            {j >= 0 && (
+              <g key={active} className="job">
+                <line x1={people[active].xy[0]} y1={people[active].xy[1]} x2={orgs[j].xy[0]} y2={orgs[j].xy[1]} />
+                <circle r="1.1" className="packet">
+                  <animateMotion dur="1.3s" repeatCount="indefinite" path={`M50,50 L${people[active].xy[0]},${people[active].xy[1]} L${orgs[j].xy[0]},${orgs[j].xy[1]}`} />
+                </circle>
+              </g>
+            )}
+          </svg>
+          <div className="hc-core"><img src="/assets/img/discover-logo.png" alt="DISCOVER" /></div>
+          {orgs.map(({ o, xy }, i) => (
+            <div key={o.n} className={`hc-org${i === j ? ' hot' : ''}`} style={{ left: `${xy[0]}%`, top: `${xy[1]}%`, ['--i' as string]: i }}>
+              <img src={logo(o.f)} alt={o.n} />
+            </div>
+          ))}
+          {people.map(({ p: b, xy }, i) => (
+            <button key={b.n} type="button" className={`hc-node${i === active ? ' hot' : ''}`} style={{ left: `${xy[0]}%`, top: `${xy[1]}%`, ['--i' as string]: i }}
+              onMouseEnter={() => pick(i)} onFocus={() => pick(i)} onClick={() => pick(i)} aria-label={`${b.n}, ${b.o}`}>
+              <img src={person(b.img)} alt="" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
-/* ---------- Leaders with tabs ---------- */
+/* ---------- Leaders with tabs and a sliding indicator ---------- */
 
 const GROUPS: [key: string, label: string, list: Person[], blurb: string][] = [
   ['board', 'Board of Directors', BOARD, 'Volunteers from the companies in the network who run DISCOVER day to day.'],
@@ -63,6 +106,13 @@ const GROUPS: [key: string, label: string, list: Person[], blurb: string][] = [
 
 function Leaders() {
   const [g, setG] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  useLayoutEffect(() => {
+    const place = () => { const b = tabs.current[g]; if (b) setPill({ x: b.offsetLeft, w: b.offsetWidth }); };
+    place(); addEventListener('resize', place);
+    return () => removeEventListener('resize', place);
+  }, [g]);
   const [, , list, blurb] = GROUPS[g];
   return (
     <section className="hc-leaders" id="leaders">
@@ -70,21 +120,23 @@ function Leaders() {
         <div className="hc-head">
           <h2>Meet the people behind DISCOVER.</h2>
           <div className="hc-tabs" role="tablist" aria-label="Leadership groups">
+            <i className="hc-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" />
             {GROUPS.map(([k, label], i) => (
-              <button key={k} role="tab" aria-selected={g === i} aria-controls="hc-people" className={g === i ? 'on' : ''} onClick={() => setG(i)}>{label}</button>
+              <button key={k} ref={(el) => { tabs.current[i] = el; }} role="tab" aria-selected={g === i} aria-controls="hc-people" className={g === i ? 'on' : ''} onClick={() => setG(i)}>{label}</button>
             ))}
           </div>
         </div>
-        <p className="hc-blurb">{blurb}</p>
+        <p className="hc-blurb" key={`b${g}`}>{blurb}</p>
         <ul className="hc-people" id="hc-people" role="tabpanel" key={g}>
           {list.map((p, i) => (
             <li key={p.n} style={{ ['--i' as string]: i }}>
-              <img src={person(p.img)} alt="" loading="lazy" />
+              <div className="hc-ph"><img src={person(p.img)} alt="" loading="lazy" /><span>{p.o}</span></div>
               <b>{p.n}</b>
-              <span>{p.r ? `${p.r}, ` : ''}{p.o}</span>
+              <em>{p.r ? `${p.r}, ${p.o}` : p.o}</em>
             </li>
           ))}
         </ul>
+        <a className="hc-all" href="/about#leaders">See every leader on the About page</a>
       </div>
     </section>
   );
@@ -110,24 +162,25 @@ function YearStrip() {
 
 const GROUP_NAMES = ['Pharma & health', 'Consumer & retail', 'Advisory & tech', 'Universities & community'] as const;
 
+function Industries() {
+  const [ref, on] = useInView<HTMLDivElement>(0.2);
+  return (
+    <div ref={ref} className={`hc-groups${on ? ' on' : ''}`}>
+      {GROUP_NAMES.map((g, gi) => (
+        <div key={g} className="hc-group" style={{ ['--g' as string]: gi }}>
+          <h3>{g}</h3>
+          <div>{ORGS.filter((o) => o.group === g).map((o, i) => <img key={o.n} src={logo(o.f)} alt={o.n} loading="lazy" style={{ ['--i' as string]: i }} />)}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function HomeC() {
   return (
     <div className="hc">
-      <section className="hc-hero">
-        <div className="wrap hc-hero-grid">
-          <div>
-            <p className="hc-kicker">DISCOVER Supply Chain, since 2017</p>
-            <h1>Connect. Learn. Grow.</h1>
-            <p className="hc-lead">A not-for-profit network that connects supply chain professionals with the leaders who have done the job, across pharma, consumer goods, retail, consulting and academia.</p>
-            <div className="hc-ctas">
-              <a className="btn btn-primary" href="/professionals">I&apos;m a professional</a>
-              <a className="btn hc-btn-soft" href="/sponsors">I represent a company</a>
-            </div>
-            <p className="hc-hint">Hover a leader to see where they work.</p>
-          </div>
-          <NetworkMap />
-        </div>
-      </section>
+      <LiveHero />
+      <Network />
 
       <section className="hc-proof">
         <div className="wrap">
@@ -135,14 +188,7 @@ export function HomeC() {
             <h2>Cross-industry by design.</h2>
             <p>Leaders from competing companies sit at the same table. That is what makes the conversations useful.</p>
           </div>
-          <div className="hc-groups">
-            {GROUP_NAMES.map((g) => (
-              <div key={g} className="hc-group">
-                <h3>{g}</h3>
-                <div>{ORGS.filter((o) => o.group === g).map((o) => <img key={o.n} src={logo(o.f)} alt={o.n} loading="lazy" />)}</div>
-              </div>
-            ))}
-          </div>
+          <Industries />
           <div className="hc-figs">
             <p><b><Count to={10} /></b> Summits since 2017</p>
             <p><b><Count to={100} />+</b> leaders in the room each year</p>
@@ -167,12 +213,12 @@ export function HomeC() {
       <section className="hc-ways">
         <div className="wrap hc-ways-grid">
           <a href="/professionals" className="hc-way">
-            <img src="/assets/summit/networking-1600.jpg" alt="" loading="lazy" />
-            <div><h3>For professionals</h3><p>Learn from executives, meet peers across industries and grow into leadership. Membership from $99 a year.</p></div>
+            <div className="hc-way-img"><img src="/assets/summit/networking-1600.jpg" alt="" loading="lazy" /></div>
+            <div><h3>For professionals</h3><p>Learn from executives, meet peers across industries and grow into leadership. Membership from $99 a year.</p><span className="hc-go">Explore membership</span></div>
           </a>
           <a href="/sponsors" className="hc-way">
-            <img src="/assets/summit/awards-1600.jpg" alt="" loading="lazy" />
-            <div><h3>For companies</h3><p>Develop your leaders, show your company on stage and meet diverse emerging talent. Partnerships from $3,000.</p></div>
+            <div className="hc-way-img"><img src="/assets/summit/awards-1600.jpg" alt="" loading="lazy" /></div>
+            <div><h3>For companies</h3><p>Develop your leaders, show your company on stage and meet diverse emerging talent. Partnerships from $3,000.</p><span className="hc-go">Why partner with DISCOVER</span></div>
           </a>
           <div className="hc-decade">
             <h3>Ten Summits</h3>

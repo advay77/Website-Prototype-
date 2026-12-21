@@ -47,7 +47,7 @@ export const ADVISORY: Person[] = [
 export type Org = { n: string; f: string; group: 'Pharma & health' | 'Consumer & retail' | 'Advisory & tech' | 'Universities & community' };
 
 export const ORGS: Org[] = [
-  { n: 'Johnson & Johnson', f: 'jj.png', group: 'Pharma & health' },
+  { n: 'Johnson & Johnson', f: 'jnj-classic.jpg', group: 'Pharma & health' },
   { n: 'Pfizer', f: 'pfizer.png', group: 'Pharma & health' },
   { n: 'Merck', f: 'merck.png', group: 'Pharma & health' },
   { n: 'Bristol Myers Squibb', f: 'BMS.jpg', group: 'Pharma & health' },
