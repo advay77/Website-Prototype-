@@ -7,7 +7,7 @@
 .hb .hb-hero { position: relative; min-height: calc(100vh - 120px); padding: 0; display: flex; align-items: flex-end; overflow: hidden; }
 .hb-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hb-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,22,52,.25) 0%, rgba(8,22,52,.45) 45%, rgba(8,22,52,.96) 100%); }
-.hb-hero-in { position: relative; z-index: 2; padding-bottom: 72px; width: 100%; }
+.hb-hero-in { position: relative; z-index: 2; padding: 96px 32px 72px; width: 100%; }
 .hb h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); line-height: 1; letter-spacing: -.035em; }
 .hb h1 > span { display: block; overflow: hidden; padding-bottom: .08em; }
 .hb h1 i { font-style: normal; display: inline-block; transform: translateY(110%); transition: transform 1.1s cubic-bezier(.2,.8,.1,1); }
