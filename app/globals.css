@@ -36,6 +36,9 @@ p.lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
 section { padding: 112px 0; position: relative; }
 .dark { background: var(--ink); color: #fff; }
 .mist { background: var(--paper); }
+/* Copy with a shorter version for phones */
+.on-phone { display: none; }
+@media (max-width: 760px) { .on-wide { display: none !important; } .on-phone { display: inline; } }
 
 /* Shipping-manifest style section label */
 .tag { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; }

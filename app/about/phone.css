@@ -1,0 +1,49 @@
+/* About page on phones. Loaded after about.css. */
+@media (max-width: 760px) {
+  [data-page="about"] section { padding: 56px 0; }
+  [data-page="about"] .ab-head { margin-bottom: 26px; }
+  .ab-head.split { gap: 12px; }
+  .ab-head.split p { font-size: 1rem; }
+
+  /* Hero: everything on the centre line, two equal buttons */
+  [data-page="about"] .ab-hero { padding: 48px 0 60px; text-align: center; }
+  .ab-hero-grid { gap: 40px; }
+  .ab-hero h1 { font-size: clamp(1.8rem, 9.4vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+  .ab-hero .lead { margin: 18px auto 0; max-width: 40ch; font-size: 1.02rem; line-height: 1.55; text-wrap: balance; }
+  .ab-hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+  .ab-hero-cta .btn { justify-content: center; padding: 15px 6px; font-size: .86rem; white-space: nowrap; }
+  .ab-hero-cta .arr { display: none; }
+  .ab-stack { height: 270px; margin: 0 18px; }
+  .ab-stack img.d0 { transform: none; }
+  .ab-stack img.d1 { transform: translate(12px, -10px) rotate(4deg) scale(.96); }
+  .ab-stack img.d2 { transform: translate(-12px, -12px) rotate(-4deg) scale(.94); }
+  .ab-stack img.d3 { transform: scale(.88); }
+
+  /* Vision and mission side by side */
+  .ab-vm { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ab-card { padding: 20px 16px 22px; border-radius: 20px; }
+  .ab-card::after { border-radius: 18px; }
+  .ab-card .tagline { margin: 16px 0 8px; font-size: .7rem; letter-spacing: .1em; }
+  .ab-card p { font-size: .95rem; line-height: 1.45; }
+  .ab-ico { width: 44px; height: 44px; border-radius: 13px; }
+  .ab-ico svg { width: 22px; height: 22px; }
+
+  /* Who we bring together: two by two */
+  .ab-aud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; overflow: visible; }
+  .ab-aud-c { padding: 18px 16px; border-radius: 18px; }
+  .ab-aud-c h3 { font-size: 1.08rem; margin: 14px 0 6px; }
+  .ab-aud-c p { font-size: .88rem; line-height: 1.45; }
+
+  /* Closing links side by side */
+  .ab-cta { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ab-path { min-height: 220px; border-radius: 20px; }
+  .ab-path .in { padding: 18px 16px; }
+  .ab-path small { font-size: .66rem; letter-spacing: .08em; }
+  .ab-path b { font-size: 1.25rem; line-height: 1.15; }
+  .ab-path em { font-size: .9rem; }
+}
+@media (max-width: 350px) {
+  .ab-hero-cta { grid-template-columns: 1fr; }
+  .ab-aud-c { padding: 16px 12px; }
+  .ab-aud-c h3 { font-size: 1rem; }
+}

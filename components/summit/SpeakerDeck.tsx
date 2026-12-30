@@ -51,9 +51,13 @@ export function SpeakerDeck({ items }: { items: Speaker[] }) {
           const style: React.CSSProperties = {
             zIndex: 10 - back,
             opacity: off > 2 ? 0 : 1 - back * 0.18,
-            transform: front
+            // Desktop fans the cards to the left of the copy; phones fan them evenly around the centre.
+            ['--fan' as string]: front
               ? `translateX(${dx}px) rotate(${3 + dx / 25}deg)`
               : `translateX(${-back * 70}px) translateY(${back * 14}px) rotate(${3 - back * 6}deg) scale(${1 - back * 0.06})`,
+            ['--fan-phone' as string]: front
+              ? `translateX(${dx}px) rotate(${dx / 25}deg)`
+              : `translateX(${[0, 30, -30, 0][back]}px) translateY(${back * 6}px) rotate(${[0, 6, -6, 0][back]}deg) scale(${1 - back * 0.05})`,
             transition: drag.current && front ? 'none' : undefined,
           };
           return (

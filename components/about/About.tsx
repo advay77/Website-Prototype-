@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 /**
  * About DISCOVER. All copy and people come from the original
@@ -53,10 +53,10 @@ const ADVISORY = [
 ];
 
 const AUDIENCE = [
-  { k: 'Executives', t: 'Supply chain executives seeking talent, opportunities to network with peers, and to collaborate with academia on current and upcoming industry challenges.', i: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6' },
-  { k: 'Professionals', t: 'Professionals seeking opportunities for networking, development and advancement.', i: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
-  { k: 'Academia', t: 'Professors and university department heads seeking collaboration with the supply chain industry.', i: 'M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 2 9 2 12 0v-5' },
-  { k: 'Students', t: 'Students seeking exposure to supply chain career options and opportunities.', i: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z' },
+  { k: 'Executives', t: 'Supply chain executives seeking talent, opportunities to network with peers, and to collaborate with academia on current and upcoming industry challenges.', s: 'Finding talent, peers and ties with academia.', i: 'M4 20V9l8-5 8 5v11M9 20v-6h6v6' },
+  { k: 'Professionals', t: 'Professionals seeking opportunities for networking, development and advancement.', s: 'Looking to network, develop and advance.', i: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
+  { k: 'Academia', t: 'Professors and university department heads seeking collaboration with the supply chain industry.', s: 'Professors and department heads working with industry.', i: 'M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 2 9 2 12 0v-5' },
+  { k: 'Students', t: 'Students seeking exposure to supply chain career options and opportunities.', s: 'Exploring careers in supply chain.', i: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z' },
 ];
 const OPPORTUNITY = [
   'Drive sustainable change within the talent pipeline for supply chain leaders.',
@@ -142,9 +142,9 @@ export function About() {
           <div>
             <div className="ab-kicker">About DISCOVER</div>
             <h1 className="ab-words">
-              {'Building bridges.'.split(' ').map((w, i) => <span key={i} style={{ ['--i' as string]: i }}>{w}&nbsp;</span>)}
+              {'Building bridges.'.split(' ').map((w, i) => <Fragment key={i}><span style={{ ['--i' as string]: i }}>{w}</span>{' '}</Fragment>)}
               <br />
-              {'Breaking down barriers.'.split(' ').map((w, i) => <span key={i} className="em" style={{ ['--i' as string]: i + 2 }}>{w}&nbsp;</span>)}
+              {'Breaking down barriers.'.split(' ').map((w, i) => <Fragment key={i}><span className="em" style={{ ['--i' as string]: i + 2 }}>{w}</span>{' '}</Fragment>)}
             </h1>
             <p className="lead ab-fade">DISCOVER is a cross-industry organization which drives the development of leaders in supply chain.</p>
             <div className="ab-hero-cta ab-fade"><a className="btn btn-primary" href="#vision">Our vision &amp; mission <span className="arr">→</span></a><a className="btn btn-ghost" href="#leaders">Meet the leaders</a></div>
@@ -178,7 +178,7 @@ export function About() {
             {AUDIENCE.map((a, i) => (
               <div key={a.k} className="ab-aud-c" style={{ ['--i' as string]: i }}>
                 <div className="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={a.i} /></svg></div>
-                <h3>{a.k}</h3><p>{a.t}</p>
+                <h3>{a.k}</h3><p><span className="on-wide">{a.t}</span><span className="on-phone">{a.s}</span></p>
               </div>
             ))}
           </Reveal>

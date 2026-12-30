@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageChrome } from '@/components/PageChrome';
 import { About } from '@/components/about/About';
 import './about.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'About DISCOVER · Building bridges, breaking down barriers',

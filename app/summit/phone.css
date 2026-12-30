@@ -1,0 +1,20 @@
+/* Summit page on phones. Loaded after summit.css. */
+.deck-card { transform: var(--fan); }
+@media (max-width: 760px) {
+  /* Hero: headline and two equal buttons */
+  .sh-intro { width: 100%; }
+  .sh-intro p.lead { display: none; }
+  .sh-intro .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .sh-intro .ctas .btn { justify-content: center; padding: 15px 6px; font-size: .88rem; white-space: nowrap; }
+  .sh-intro .ctas .arr { display: none; }
+
+  /* Speakers: cards and copy on the centre line */
+  .deck-card { transform: var(--fan-phone); }
+  .deck-stage { height: 440px; }
+  .deck-copy { text-align: center; }
+  .deck-copy > p { margin: 0 auto; font-size: 1rem; }
+  .deck-now { padding: 0; border: 0; margin-top: 22px; }
+  .deck-now b { font-size: 1.35rem; }
+  .deck-ctrl { justify-content: center; margin-top: 18px; }
+}
+@media (max-width: 340px) { .sh-intro .ctas { grid-template-columns: 1fr; } }
