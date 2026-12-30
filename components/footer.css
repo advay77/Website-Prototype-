@@ -1,0 +1,22 @@
+/* Footer. Base styles are in globals.css; this file holds the phone layout. */
+.foot-about { margin-top: 22px; max-width: 320px; }
+.foot-contact { display: none; }
+
+@media (max-width: 760px) {
+  footer.site.site .top { gap: 30px 18px; }
+  footer.site.site .foot-about { margin-top: 16px; max-width: none; }
+
+  /* LinkedIn, email and phone as buttons; the same links in the last list are hidden */
+  footer.site.site .foot-social { display: flex; justify-content: center; min-height: 46px; margin-top: 20px; }
+  footer.site.site .foot-contact { display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px; margin-top: 10px; }
+  footer.site.site .foot-contact a { display: grid; place-items: center; min-height: 46px; padding: 0 8px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #fff; font-size: .9rem; font-weight: 500; white-space: nowrap; }
+  footer.site.site .foot-dup { display: none; }
+
+  footer.site.site .top > div:not(:first-child) { border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; }
+  footer.site.site ul { gap: 0; }
+  footer.site.site li a { display: block; padding: 8px 0; line-height: 1.35; }
+  footer.site.site .foot-org { grid-column: 1 / -1; }
+  footer.site.site .foot-org ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+
+  footer.site.site .bot { flex-direction: column; gap: 6px; margin-top: 26px; padding-top: 20px; font-size: .8rem; }
+}
