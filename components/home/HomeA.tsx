@@ -3,56 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BOARD, MEMBERS, ADVISORY, ORGS, PROGRAMS, person, logo } from '@/lib/home-data';
+import { MEMBERS, ADVISORY, ORGS, PROGRAMS, person, logo } from '@/lib/home-data';
 import { YEARS } from '@/lib/years';
 import { LiveHero } from './LiveHero';
+import { Statement, Voices } from './blocks';
 import { useInView, Count, OptionSwitcher, reduced } from './shared';
 import './home-a.css';
 
 /**
- * Option A, "The Bench". Live hero, then: the Board takes its seats, a logo wall
- * that keeps changing, programs that drive a photo, and the ten Summits as a
- * pinned horizontal scroll.
+ * Option A, "The Bench". Live hero, then: the statement that lights up with
+ * scroll, a logo wall that keeps changing, programs that drive a photo, the ten
+ * Summits as a pinned horizontal scroll and clips from the Summit.
  */
-
-/* ---------- The Board, with a 3D tilt that follows the pointer ---------- */
-function Bench() {
-  const [ref, on] = useInView<HTMLDivElement>(0.25);
-  const tilt = useRef<HTMLDivElement>(null);
-  const move = (e: React.PointerEvent) => {
-    if (reduced() || e.pointerType !== 'mouse') return;
-    const r = tilt.current!.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    tilt.current!.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-  };
-  const leave = () => { if (tilt.current) tilt.current.style.transform = ''; };
-  return (
-    <section className="ha-bench-sec">
-      <div className="wrap ha-bench-grid">
-        <div className="ha-bench-copy">
-          <h2>Led by the people who run supply chains.</h2>
-          <p>The DISCOVER Board are volunteers from the companies in the network, including Johnson &amp; Johnson, Walmart, Hershey, BCG and EY. They give their time to grow the next generation.</p>
-          <ul className="ha-bench-facts">
-            <li><b>9</b> Board members</li>
-            <li><b>7</b> companies represented on the Board</li>
-            <li><b>15</b> industry and university advisors</li>
-          </ul>
-          <a className="btn btn-primary" href="/about#leaders">Meet all our leaders</a>
-        </div>
-        <div ref={ref} className={`ha-bench${on ? ' on' : ''}`} onPointerMove={move} onPointerLeave={leave}>
-          <div className="ha-seats" ref={tilt}>
-            {BOARD.map((p, i) => (
-              <div className="ha-seat" key={p.n} style={{ ['--i' as string]: i }} tabIndex={0}>
-                <img src={person(p.img)} alt={p.n} loading="lazy" />
-                <div className="ha-name"><b>{p.n}</b><span>{p.r ? `${p.r}, ` : ''}{p.o}</span></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ---------- Logo wall: one tile flips to another partner every couple of seconds ---------- */
 const POOL = [
@@ -131,7 +93,7 @@ export function HomeA() {
   return (
     <div className="ha">
       <LiveHero />
-      <Bench />
+      <Statement />
 
       <section className="ha-proof">
         <div className="wrap">
@@ -172,6 +134,8 @@ export function HomeA() {
       </section>
 
       <Decade />
+
+      <Voices />
 
       <section className="ha-ways">
         <div className="wrap ha-ways-grid">

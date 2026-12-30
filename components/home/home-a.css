@@ -2,27 +2,10 @@
 .ha section:not(.hero) { padding: 112px 0; }
 .ha h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); max-width: 18ch; }
 
-/* The Board */
-.ha .ha-bench-sec { background: linear-gradient(180deg, #fff 0%, var(--mist) 100%); overflow: hidden; }
-.ha-bench-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; align-items: center; }
-.ha-bench-copy > p { color: var(--muted); font-size: 1.12rem; margin: 20px 0 28px; max-width: 44ch; }
-.ha-bench-facts { list-style: none; display: grid; gap: 0; margin-bottom: 32px; border-top: 1px solid var(--line); }
-.ha-bench-facts li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-.ha-bench-facts b { font-family: var(--head); font-size: 1.6rem; color: var(--navy); min-width: 3.2ch; }
-.ha-bench { perspective: 1400px; }
-.ha-seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-.ha-seat { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; background: var(--line); outline: none;
-  opacity: 0; transform: translateY(60px) rotateX(-25deg); transform-origin: 50% 100%;
-  transition: opacity .7s ease, transform 1s cubic-bezier(.2,.8,.2,1), box-shadow .3s; transition-delay: calc(var(--i) * 80ms); }
-.ha-bench.on .ha-seat { opacity: 1; transform: none; }
-.ha-seat img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(.4); transition: filter .4s, transform .7s; }
-.ha-seat:first-child { box-shadow: 0 0 0 3px var(--blue); }
-.ha-name { position: absolute; inset: auto 0 0 0; padding: 36px 12px 12px; background: linear-gradient(180deg, transparent, rgba(8,22,52,.9)); color: #fff; line-height: 1.25; }
-.ha-name b { display: block; font-family: var(--head); font-weight: 600; font-size: .98rem; }
-.ha-name span { font-size: .78rem; color: #c8d6ee; }
-.ha-seat:hover img, .ha-seat:focus-visible img { filter: none; transform: scale(1.06); }
-.ha-seat:hover { box-shadow: 0 24px 40px -20px rgba(8,22,52,.6); }
-.ha-seat:focus-visible { box-shadow: 0 0 0 3px var(--sky); }
+/* The statement fills the screen on its own */
+.ha > section.hb-say:not(.hero) { padding: 0; }
+/* Overlap the pinned Summits section by a pixel so no light hairline shows between the two */
+.ha > .hb-voices { margin-top: -1px; }
 
 /* Proof: figures + a wall that keeps changing */
 .ha .ha-proof { border-bottom: 1px solid var(--line); }
@@ -117,7 +100,7 @@
 
 @media (max-width: 960px) {
   .ha section:not(.hero) { padding: 76px 0; }
-  .ha-bench-grid, .ha-proof-head, .ha-prog-grid, .ha-guides-grid, .ha-summit-in, .ha-ways-grid, .ha-dec-head { grid-template-columns: 1fr; gap: 36px; }
+  .ha-proof-head, .ha-prog-grid, .ha-guides-grid, .ha-summit-in, .ha-ways-grid, .ha-dec-head { grid-template-columns: 1fr; gap: 36px; }
   .ha-prog-side { position: static; }
   .ha-figures { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
   .ha-logos { grid-template-columns: repeat(3, 1fr); }
@@ -129,5 +112,5 @@
   .ha-summit-in { padding: 36px 26px; }
   .ha-sub > div:first-of-type { flex-direction: column; }
 }
-@media (max-width: 520px) { .ha-seat .ha-name span { display: none; } .ha-faces { grid-template-columns: repeat(4, 1fr); } .ha-figures { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .ha-faces { grid-template-columns: repeat(4, 1fr); } .ha-figures { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ha-faces li, .ha-summit-in::before { animation: none; } }
