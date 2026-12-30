@@ -17,6 +17,7 @@ import { CountUp } from '@/components/summit/CountUp';
 import { StickyRegister } from '@/components/summit/StickyRegister';
 import { Marquee } from '@/components/Marquee';
 import './summit.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'DISCOVER Summit 2027 · 11th annual supply chain leadership summit',

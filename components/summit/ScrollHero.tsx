@@ -49,7 +49,7 @@ export function ScrollHero() {
             <p className="lead">Join emerging talent, industry leaders and organizations shaping the next generation of supply chain leadership.</p>
             <div className="chips s-chips"><span>2027 · 11th annual</span><span>Date and venue coming soon</span></div>
             <div className="ctas">
-              <a className="btn btn-primary" href="#tickets">Register for the Summit <span className="arr">→</span></a>
+              <a className="btn btn-primary" href="#tickets"><span>Register<span className="on-wide"> for the Summit</span></span> <span className="arr">→</span></a>
               <Link className="btn btn-ghost s-ghost" href="/sponsors">Explore sponsorship</Link>
             </div>
           </div>

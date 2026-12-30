@@ -4,6 +4,7 @@ import { Marquee } from '@/components/Marquee';
 import { Countdown, EventList, RegisterForm, StickyRegister } from '@/components/events/EventsUI';
 import { LEADERS, PAST, UPCOMING, fmtDate, fmtTime } from '@/lib/events';
 import './events.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'Events · Career Chats, webinars and Summits · DISCOVER Supply Chain',
@@ -27,12 +28,12 @@ export default function EventsPage() {
             <h1>Sit across from the people who <em>run the world’s supply chains.</em></h1>
             <p className="lead">Free live webinars with CEOs and VPs from Lazard, Johnson &amp; Johnson and more. Bring your questions: every Career Chat ends with open Q&amp;A.</p>
             <div className="ev-hero-cta">
-              <a className="btn btn-primary" href="#register" data-ev={next.id}>Register for the next chat <span className="arr">→</span></a>
+              <a className="btn btn-primary" href="#register" data-ev={next.id}><span>Register<span className="on-wide"> for the next chat</span></span> <span className="arr">→</span></a>
               <a className="btn btn-ghost" href="#calendar">See all events</a>
             </div>
             <ul className="ev-proof">
-              <li><b>20+</b><span>executive chats since 2021</span></li>
-              <li><b>C-suite</b><span>&amp; VP-level speakers</span></li>
+              <li><b>20+</b><span><span className="on-wide">executive chats</span><span className="on-phone">chats</span> since 2021</span></li>
+              <li><b>C-suite</b><span>&amp; VP<span className="on-wide">-level</span> speakers</span></li>
               <li><b>$0</b><span>to join live</span></li>
             </ul>
           </div>
