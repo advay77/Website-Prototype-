@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageChrome } from '@/components/PageChrome';
 import { SponsorOptions } from '@/components/sponsors/SponsorOptions';
 import './sponsors.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'Sponsor DISCOVER · Partner with the supply chain leadership network',

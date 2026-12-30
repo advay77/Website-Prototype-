@@ -5,6 +5,7 @@ import { Wall } from '@/components/gallery/Wall';
 import { SameMoment } from '@/components/summit/SameMoment';
 import '../summit/summit.css';
 import './gallery.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'Gallery · Every DISCOVER Summit, 2017–2026',

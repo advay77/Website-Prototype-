@@ -60,13 +60,13 @@ export function Enhance() {
       const rows = [...table.querySelectorAll<HTMLTableRowElement>('tbody tr')];
       const benefits = rows.filter((r) => r.cells[0].textContent!.trim());
       const ctas = rows.find((r) => !r.cells[0].textContent!.trim());
-      const cards = heads.map((th, i) => {
+      const cards = heads.map((th, i) => { // each tier opens on tap; the first starts open
         const items = benefits
           .map((r) => [r.cells[0].textContent!.trim(), r.cells[i + 1].textContent!.trim()])
           .filter(([, v]) => v && v !== '—')
           .map(([k, v]) => `<li><span>${v === '✓' ? k : `${k}: <b>${v}</b>`}</span></li>`).join('');
         const cta = ctas?.cells[i + 1]?.innerHTML || '';
-        return `<div class="tier-card${th.classList.contains('host') ? ' host' : ''}"><span class="nm">${th.querySelector('.nm')?.textContent}</span><span class="pr">${th.querySelector('.pr')?.textContent}</span><ul>${items}</ul>${cta}</div>`;
+        return `<details name="tiers" class="tier-card${th.classList.contains('host') ? ' host' : ''}"${i ? '' : ' open'}><summary><span class="nm">${th.querySelector('.nm')?.textContent}</span><span class="pr">${th.querySelector('.pr')?.textContent}</span></summary><ul>${items}</ul>${cta}</details>`;
       });
       wrap.insertAdjacentHTML('afterend', `<div class="tier-cards">${cards.join('')}</div>`);
     });

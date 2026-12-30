@@ -54,7 +54,7 @@ function Postcard() {
       <div className="wrap ct1-grid">
         <div className="ct1-left">
           <h1>Say hello.<br /><em>We read every message.</em></h1>
-          <p className="ct1-lead">Questions about the Summit, sponsoring, membership or anything else: send us a note and a real person on the team will write back.</p>
+          <p className="ct1-lead"><span className="on-wide">Questions about the Summit, sponsoring, membership or anything else: send us a note and a real person on the team will write back.</span><span className="on-phone">Send us a note and a real person on the team will write back.</span></p>
           <div className="ct1-lines">
             <a href={`mailto:${EMAIL}`}><i>{Icon.mail}</i><span><small>Email</small>{EMAIL}</span></a>
             <a href={`tel:${PHONE.replace(/-/g, '')}`}><i>{Icon.phone}</i><span><small>Phone</small>{PHONE}</span></a>

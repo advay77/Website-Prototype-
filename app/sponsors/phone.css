@@ -1,0 +1,85 @@
+/* Sponsors page on phones. Loaded after sponsors.css. */
+@media (max-width: 760px) {
+  [data-page="co"] section { padding: 56px 0; }
+  [data-page="co"] .sec-head { gap: 12px; margin-bottom: 26px; }
+  [data-page="co"] .sec-head p { font-size: 1rem; }
+
+  /* Hero: centred, two equal buttons */
+  [data-page="co"] .spD-hero { padding: 44px 0 48px; text-align: center; }
+  [data-page="co"] h1 { font-size: clamp(1.9rem, 9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+  .spD-hero .lead { margin: 14px auto 0; max-width: 36ch; font-size: 1.02rem; line-height: 1.55; text-wrap: balance; }
+  .spD-grid { grid-template-columns: minmax(0, 1fr); }
+  .spD-hero .ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .spD-hero .ctas .btn { justify-content: center; padding: 15px 6px; font-size: .86rem; white-space: nowrap; }
+  .spD-hero .ctas .arr, .spD-hero .ctas svg { display: none; }
+
+  /* Four reasons: two by two */
+  .spB-why { gap: 24px; }
+  .spB-why-r { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; }
+  .spB-item { padding: 18px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+  .spB-item span { font-size: .68rem; letter-spacing: .08em; }
+  .spB-item h3 { margin: 8px 0 6px; font-size: 1.06rem; line-height: 1.2; }
+  .spB-item p { font-size: .86rem; line-height: 1.45; }
+
+  /* Year by year: the year sits above a compact row of logos */
+  .spB-line { gap: 24px; }
+  .spB-line::before { left: 7px; }
+  .spB-row, .spB-row.alt { grid-template-columns: 16px minmax(0, 1fr); gap: 10px 14px; }
+  .spB-dot { grid-area: 1 / 1; margin: 0; }
+  .spB-year { grid-area: 1 / 2; text-align: left; font-size: 1.3rem; line-height: 1; }
+  .spB-logos { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .spB-logos .sp-logo { width: auto; height: 46px; padding: 6px 7px; border-radius: 10px; }
+
+  /* Brochure: cover beside the text */
+  .spB-brochure-in { grid-template-columns: 112px minmax(0, 1fr); gap: 28px; }
+  .spB-pages { width: 108px; height: 146px; }
+  .spB-pages .p1 { padding: 12px 11px; }
+  .spB-pages .p1 img { width: 66px; padding: 3px 4px; border-radius: 5px; }
+  .spB-pages .p1 b { font-size: .84rem; }
+  .spB-pages .p1 small { font-size: .6rem; }
+  .spB-brochure h2 { font-size: 1.45rem; }
+  .spB-brochure p { margin: 8px 0 16px; font-size: .94rem; line-height: 1.5; }
+  .spB-brochure .btn { padding: 13px 16px; gap: 8px; font-size: .86rem; white-space: nowrap; }
+
+  /* Host the Summit */
+  #host .split { gap: 26px; }
+  #host .media { aspect-ratio: 16 / 9; border-radius: 20px; }
+  #host .lead { font-size: 1.02rem; line-height: 1.55; }
+  #host .checks { margin: 22px 0 26px; }
+  #host .btn { width: 100%; justify-content: center; }
+
+  /* Form: the brochure button is already twice on the page */
+  .sp-join-grid { gap: 24px; }
+  .sp-join p { margin: 12px 0 0; font-size: 1rem; }
+  .sp-join .sp-dl { display: none; }
+}
+@media (max-width: 380px) {
+  .spD-orbit { --R0: 66px; --R1: 114px; width: 276px; height: 276px; }
+  .spD-core { width: 80px; height: 80px; padding: 12px; }
+  .spD-up { left: -25px; top: -15px; width: 50px; height: 30px; padding: 3px 5px; }
+  .spB-brochure-in { grid-template-columns: 96px minmax(0, 1fr); gap: 22px; }
+  .spB-pages { width: 94px; height: 130px; }
+  .spB-pages .p1 b { font-size: .74rem; }
+  .spB-brochure .btn svg { display: none; }
+}
+@media (max-width: 350px) {
+  .spD-hero .ctas { grid-template-columns: 1fr; }
+  .spB-item { padding: 16px 12px; }
+  .spB-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .spB-brochure-in { gap: 22px; grid-template-columns: 92px minmax(0, 1fr); }
+  .spB-pages { width: 90px; height: 124px; }
+  .spB-pages .p1 b { font-size: .7rem; }
+}
+/* Tiers: name and price in a line, tap to open the benefits */
+@media (max-width: 600px) {
+  .tier-cards { gap: 10px; }
+  .tier-card { padding: 0; border-radius: 16px; overflow: hidden; }
+  .tier-card summary { display: grid; grid-template-columns: 1fr auto 20px; align-items: center; gap: 12px; padding: 17px 18px; list-style: none; cursor: pointer; }
+  .tier-card summary::-webkit-details-marker { display: none; }
+  .tier-card summary::after { content: "+"; font: 500 1.5rem/1 var(--head); text-align: center; color: var(--blue); }
+  .tier-card[open] summary::after { content: "\2212"; }
+  .tier-card.host summary::after { color: var(--sky); }
+  .tier-card .nm { font-size: 1.15rem; }
+  .tier-card ul { margin: 0; padding: 2px 18px 18px; }
+  .tier-card .btn { width: calc(100% - 36px); margin: 0 18px 18px; }
+}
