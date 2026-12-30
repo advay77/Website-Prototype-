@@ -111,10 +111,7 @@
 .ev-member .bd { display: grid; align-content: center; gap: 4px; }
 .ev-member .k { color: var(--sky); }
 .ev-member p { color: #b9c6dc; }
-.ev-price { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 18px; }
-.ev-price b { font: 700 2.4rem var(--head); }
-.ev-price span { color: #9fb2d2; }
-.ev-member .btn { justify-self: start; }
+.ev-member .btn { justify-self: start; margin-top: 18px; }
 
 /* ---- Register ---- */
 .ev-reg { background: radial-gradient(900px 500px at 100% 0%, rgba(10,114,186,.3), transparent 60%), var(--ink); scroll-margin-top: 20px; }
