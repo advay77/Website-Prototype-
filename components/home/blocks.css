@@ -35,3 +35,13 @@
   .hb-voices-copy { grid-column: 1 / -1; }
   .hb-voice:nth-child(odd), .hb-voice:hover, .hb-voice:nth-child(even):hover { transform: none; }
 }
+.hb-on-touch { display: none; }
+@media (hover: none) { .hb-on-hover { display: none; } .hb-on-touch { display: inline; } }
+@media (max-width: 760px) {
+  .hb-say-stick { padding: 64px 0; }
+  .hb-say-bar { margin-top: 36px; }
+  .hb-voices-grid { gap: 12px; }
+  .hb-voices-copy { margin-bottom: 14px; }
+  .hb-voices-copy p { margin: 10px 0 14px; }
+  .hb-voice { aspect-ratio: 3 / 4; }
+}

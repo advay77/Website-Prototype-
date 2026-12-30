@@ -112,5 +112,93 @@
   .ha-summit-in { padding: 36px 26px; }
   .ha-sub > div:first-of-type { flex-direction: column; }
 }
-@media (max-width: 520px) { .ha-faces { grid-template-columns: repeat(4, 1fr); } .ha-figures { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .ha-faces { grid-template-columns: repeat(4, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ha-faces li, .ha-summit-in::before { animation: none; } }
+
+/* Copy that has a short version for phones */
+.ha i.ha-wide, .ha i.ha-phone { font-style: normal; }
+.ha .ha-phone { display: none; }
+
+/* Programs on phones and tablets: tap a name, the card changes in place */
+.ha-prog-tap { display: none; }
+@media (max-width: 960px) {
+  .ha-prog-pic, .ha-prog-list { display: none; }
+  .ha-prog-side > p { margin-bottom: 0; }
+  .ha-prog-tap { display: block; }
+  .ha-prog-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .ha-prog-tabs button { min-height: 52px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 600 .9rem/1.2 var(--body); text-align: left; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .ha-prog-tabs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .ha-prog-tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  /* every card shares one cell, so the height never jumps */
+  .ha-prog-cards { display: grid; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
+  .ha-prog-cards article { grid-area: 1 / 1; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+  .ha-prog-cards article.on { opacity: 1; visibility: visible; }
+  .ha-prog-cards img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .ha-prog-cards article > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 20px 22px; }
+  .ha-prog-cards p { color: var(--muted); margin: 8px 0 10px; }
+  .ha-prog-cards .ha-go { margin-top: auto; }
+  .ha-prog-cards .ha-when { margin-bottom: 14px; }
+  .ha-dec-bar { display: none; }
+}
+
+@media (max-width: 760px) {
+  .ha .ha-wide { display: none; }
+  .ha .ha-phone { display: inline; }
+  .ha section:not(.hero):not(.hb-say) { padding: 56px 0; }
+  .ha section.ha-guides:not(.hero), .ha section.ha-summit:not(.hero) { padding-top: 0; }
+
+  /* Hero: headline, two equal buttons, then the next Summit across the same width */
+  .ha .hero .grid { gap: 14px; }
+  .ha .hero .tag { font-size: .7rem; margin-bottom: 14px; }
+  .ha .hero p.lead { display: none; }
+  .ha .hero .ctas { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; margin-top: 22px; }
+  .ha .hero .ctas .btn { justify-content: center; padding: 15px 6px; font-size: .84rem; white-space: nowrap; }
+  .ha .hero .ctas .arr { display: none; }
+  .ha .hero-side { margin-top: 0; height: auto; }
+  .ha .hero-side .chip { width: 100%; padding: 14px 16px; box-shadow: none; }
+  .ha .hero-side .chip .v { font-size: 1rem; }
+  .ha .hero-video .stats { margin-top: 24px; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .ha .hero-video .stats div { padding: 18px 0 20px 18px; }
+  .ha .hero-video .stats div:nth-child(odd) { padding-left: 0; padding-right: 12px; }
+  .ha .hero-video .stats div:nth-child(n+3) { border-bottom: 0; }
+  .ha .hero-video .stats small { display: none; }
+  .ha .hero-video .stats b { font-size: 2.2rem; }
+  .ha .hero-video .stats b sup { font-size: 1.1rem; }
+  .ha .hero-video .stats span { margin-top: 6px; font-size: .88rem; line-height: 1.4; }
+
+  /* Figures in one line, larger logos in smaller tiles */
+  .ha-proof-head { gap: 24px; margin-bottom: 28px; }
+  .ha .ha-figures { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .ha-figures > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+  .ha-figures b { font-size: 2.1rem; }
+  .ha-figures > div > span { margin-top: 6px; font-size: .86rem; }
+  .ha-logos { gap: 8px; }
+  .ha-logos div { height: 74px; padding: 8px 10px; border-radius: 12px; }
+  .ha-logos img { width: 100%; max-height: 50px; }
+
+  .ha-prog-grid { gap: 24px; }
+  .ha-prog-side > p { font-size: 1rem; margin-top: 12px; }
+
+  .ha .ha-dec-head { gap: 12px; margin-bottom: 26px; }
+  .ha-dec-head p { font-size: 1rem; }
+  .ha-dec-track { gap: 12px; padding: 0 22px 4px; scroll-padding-left: 22px; }
+
+  /* Professionals and companies side by side */
+  .ha .ha-ways-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ha-way { display: flex; flex-direction: column; border-radius: 16px; }
+  .ha-way-img { height: 116px; flex: none; }
+  .ha-way > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 16px 14px 18px; }
+  .ha-way h3 { font-size: 1.05rem; white-space: nowrap; letter-spacing: -.02em; }
+  .ha-way p { font-size: .88rem; line-height: 1.45; margin: 8px 0 14px; }
+  .ha-way .ha-go { margin-top: auto; font-size: .88rem; }
+
+  .ha-guides-grid { gap: 26px; }
+  .ha-guides-grid > div > p { font-size: 1rem; margin-top: 12px; }
+
+  /* Signup card lines up with everything above it */
+  .ha-summit-in { margin: 0 22px; padding: 30px 22px; gap: 24px; border-radius: 20px; }
+  .ha-sub .btn { justify-content: center; }
+}
+@media (max-width: 350px) {
+  .ha .hero .ctas, .ha .ha-ways-grid { grid-template-columns: 1fr; }
+}

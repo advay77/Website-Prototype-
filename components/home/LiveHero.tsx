@@ -13,7 +13,7 @@ export function LiveHero() {
       <div className="wrap">
         <div className="grid">
           <div>
-            <div className="tag">Cross-industry supply chain network · Since 2017</div>
+            <div className="tag">Cross-industry supply chain network<span className="ha-wide">&nbsp;· Since 2017</span></div>
             <h1>Connect. Learn. <em>Grow.</em></h1>
             <p className="lead">Great leaders don't grow alone. DISCOVER creates a community where supply chain professionals connect across industries, learn from one another, and grow into the leaders of tomorrow.</p>
             <div className="ctas">

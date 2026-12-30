@@ -100,9 +100,9 @@ export function Home() {
           <div className="ha-proof-head">
             <h2>Trusted across the industry.</h2>
             <div className="ha-figures">
-              <div><b><Count to={25} />+</b><span>partner companies and universities</span></div>
-              <div><b><Count to={100} />+</b><span>leaders in the room each Summit</span></div>
-              <div><b><Count to={20} />+</b><span>live executive Career Chats</span></div>
+              <div><b><Count to={25} />+</b><span><i className="ha-wide">partner companies and universities</i><i className="ha-phone">partners</i></span></div>
+              <div><b><Count to={100} />+</b><span><i className="ha-wide">leaders in the room each Summit</i><i className="ha-phone">leaders</i></span></div>
+              <div><b><Count to={20} />+</b><span><i className="ha-wide">live executive Career Chats</i><i className="ha-phone">Career Chats</i></span></div>
             </div>
           </div>
           <LogoWall />
@@ -117,6 +117,27 @@ export function Home() {
             <div className="ha-prog-pic">
               {PROGRAMS.map((p, i) => <img key={p.t} src={p.img} alt="" className={i === prog ? 'on' : ''} loading={i ? 'lazy' : undefined} />)}
               <span className="ha-prog-count">{prog + 1} / {PROGRAMS.length}</span>
+            </div>
+          </div>
+          {/* Phones and tablets: pick a program, its picture and details change in place */}
+          <div className="ha-prog-tap">
+            <div className="ha-prog-tabs">
+              {PROGRAMS.map((p, i) => (
+                <button key={p.t} type="button" aria-pressed={i === prog} onClick={() => setProg(i)}>{p.t.replace(' Sustainability', '')}</button>
+              ))}
+            </div>
+            <div className="ha-prog-cards">
+              {PROGRAMS.map((p, i) => (
+                <article key={p.t} className={i === prog ? 'on' : ''} aria-hidden={i !== prog}>
+                  <img src={p.img} alt="" loading="lazy" />
+                  <div>
+                    <h3>{p.t}</h3>
+                    <p>{p.d}</p>
+                    <span className="ha-when">{p.when}</span>
+                    <a className="ha-go" href={p.href} tabIndex={i === prog ? undefined : -1}>Learn more</a>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
           <ol className="ha-prog-list">
@@ -143,16 +164,16 @@ export function Home() {
             <div className="ha-way-img"><img src="/assets/img/IMG_5188.jpg" alt="" loading="lazy" /></div>
             <div>
               <h3>For professionals</h3>
-              <p>Meet senior leaders from 25+ companies, join live chats with executives and spend two days at the Summit.</p>
-              <span className="ha-go">Explore membership</span>
+              <p><i className="ha-wide">Meet senior leaders from 25+ companies, join live chats with executives and spend two days at the Summit.</i><i className="ha-phone">Meet leaders, join live chats and come to the Summit.</i></p>
+              <span className="ha-go"><i className="ha-wide">Explore membership</i><i className="ha-phone">Membership</i></span>
             </div>
           </a>
           <a className="ha-way" href="/sponsors">
             <div className="ha-way-img"><img src="/assets/img/DSC00102-scaled.jpg" alt="" loading="lazy" /></div>
             <div>
               <h3>For companies</h3>
-              <p>Put your leaders on stage and on the Board, meet the Diverse Talent Network and build your leadership pipeline. Partnerships from $3,000.</p>
-              <span className="ha-go">Why partner with DISCOVER</span>
+              <p><i className="ha-wide">Put your leaders on stage and on the Board, meet the Diverse Talent Network and build your leadership pipeline. Partnerships from $3,000.</i><i className="ha-phone">Put your leaders on stage and meet new talent.</i></p>
+              <span className="ha-go">Why partner<i className="ha-wide">&nbsp;with DISCOVER</i></span>
             </div>
           </a>
         </div>

@@ -70,7 +70,7 @@ export function Voices() {
       <div className="wrap hb-voices-grid">
         <div className="hb-voices-copy">
           <h2>Hear it from the room.</h2>
-          <p>Attendees and speakers at the 2026 Summit. Hover a clip to play it.</p>
+          <p>Attendees and speakers at the 2026 Summit. <span className="hb-on-hover">Hover over</span><span className="hb-on-touch">Tap</span> a clip to play it.</p>
           <a className="hb-link" href="/summit">See the Summit</a>
         </div>
         {VOICES.map((v) => <Voice key={v.src} {...v} />)}
