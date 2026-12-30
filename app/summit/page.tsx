@@ -123,7 +123,7 @@ const FAQ: [string, React.ReactNode][] = [
   ['Where and when is the Summit held?', 'The 2027 date and venue are being confirmed. They are announced together with the discounted hotel room block; subscribe to the DISCOVER dispatch to hear first.'],
   ['Who is the Summit for?', 'Supply chain professionals at every stage, from students and early-career talent to directors and executives, across pharma, consumer goods, retail, consulting and academia.'],
   ["What's included in my pass?", 'Both Summit days, all meals, the DISCOVER Gala, the career fair and workshops.'],
-  ['Can I bring a guest to the Gala only?', "Yes. Gala guest passes are $49 for people who aren't attending the Summit sessions."],
+  ['Can I bring a guest to the Gala only?', "Yes. Gala guest passes are available for people who aren't attending the Summit sessions."],
   ["What's the refund policy?", 'Passes can be transferred to a colleague. Full refund and transfer terms are shown at checkout.'],
   ['How can my organization sponsor?', <>Partnerships run from $3,000 up to Summit Host Partner. See the <Link href="/sponsors#tiers">sponsorship tiers</Link> or request the prospectus.</>],
 ];
@@ -182,7 +182,7 @@ export default function SummitPage() {
               lead: 'Leave with a plan, not just notes.',
               stat: ['2 days', '+ the Gala, every meal included'],
               points: ['Career workshops and executive coaching', 'Career fair and company showcase', 'Diverse Talent Network for students and early career'],
-              cta: ['Get your pass · $299', '#tickets'] },
+              cta: ['Get your pass', '#tickets'] },
           ]} />
         </div>
       </section>
@@ -253,7 +253,7 @@ export default function SummitPage() {
           <div className="prices reveal stagger">
             <div className="price">
               <div className="k">Summit only</div><h3>Summit Pass</h3>
-              <div className="amt">$299</div><div className="note">Both days, all meals and the DISCOVER Gala.</div>
+              <div className="amt amt-text">Two full days</div><div className="note">Both days, all meals and the DISCOVER Gala.</div>
               <ul><li>All keynotes, panels and breakouts</li><li>Career fair and workshops</li><li>DISCOVER Gala dinner</li><li>Summit photo and recap pack</li></ul>
               <a className="btn btn-ghost" href="mailto:info@discover-org.us?subject=Summit%202027%20pass">Buy Summit Pass</a>
             </div>
@@ -282,7 +282,7 @@ export default function SummitPage() {
             <div><b>Need approval?</b> Most attendees are sponsored by their employer. Download our ready-to-send justification letter.</div>
             <Link className="btn btn-ghost" href="/professionals#employer">Get the letter <span className="arr">→</span></Link>
           </div>
-          <p className="indicative">Gala-only guest passes available at $49 · Pricing indicative for the 2027 proposal</p>
+          <p className="indicative">Gala-only guest passes available</p>
         </div>
       </section>
 
