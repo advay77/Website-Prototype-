@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Contact } from '@/components/contact/Contact';
 import './contact.css';
+import './phone.css';
 
 export const metadata: Metadata = {
   title: 'Contact DISCOVER Supply Chain',

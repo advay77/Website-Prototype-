@@ -105,7 +105,9 @@ export function Wall() {
     const st = stage.current!;
     let down = false, moved = 0, lx = 0, ly = 0, vx = 0, vy = 0, lt = 0;
     let glide: gsap.core.Tween | null = null;
+    let tile: HTMLElement | null = null; // the photo under the finger or pointer
     const onDown = (e: PointerEvent) => {
+      tile = (e.target as HTMLElement).closest<HTMLElement>('.w-tile');
       down = true; moved = 0; lx = e.clientX; ly = e.clientY; vx = vy = 0; lt = performance.now();
       glide?.kill(); st.setPointerCapture(e.pointerId); st.classList.add('dragging');
     };
@@ -115,17 +117,23 @@ export function Wall() {
       pos.current.x += dx; pos.current.y += dy; moved += Math.abs(dx) + Math.abs(dy);
       vx = dx / dt; vy = dy / dt; lx = e.clientX; ly = e.clientY; lt = now; render();
     };
-    const onUp = (e: PointerEvent) => {
+    const onUp = () => {
       if (!down) return; down = false; st.classList.remove('dragging');
-      if (moved < 6) {
-        const t = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest<HTMLElement>('.w-tile');
-        if (t?.dataset.idx) { opener.current = t; setOpen(+t.dataset.idx); }
-        return;
-      }
+      if (moved < 6) return; // a tap: onClick opens the photo
+      tile = null;
       glide = gsap.to(pos.current, { x: pos.current.x + vx * 420, y: pos.current.y + vy * 420, duration: 1.3, ease: 'power3.out', onUpdate: render });
     };
+    // Opening on click, not pointerup: on a phone the click that follows would land on the open viewer and close it.
+    const onClick = (e: MouseEvent) => {
+      const t = e.detail === 0 ? (e.target as HTMLElement).closest<HTMLElement>('.w-tile') : tile; // detail 0: Enter or Space on a photo
+      tile = null;
+      if (t?.dataset.idx) { opener.current = t; setOpen(+t.dataset.idx); }
+    };
+    st.addEventListener('click', onClick);
     st.addEventListener('pointerdown', onDown); st.addEventListener('pointermove', onMove);
-    st.addEventListener('pointerup', onUp); st.addEventListener('pointercancel', onUp);
+    // On touch, a vertical swipe scrolls the page: the browser takes over and cancels the drag.
+    const onCancel = () => { down = false; tile = null; st.classList.remove('dragging'); };
+    st.addEventListener('pointerup', onUp); st.addEventListener('pointercancel', onCancel);
     const onKey = (e: KeyboardEvent) => {
       if (open !== null || !st.matches(':hover, :focus-within')) return;
       const m: Record<string, [number, number]> = { ArrowLeft: [300, 0], ArrowRight: [-300, 0], ArrowUp: [0, 240], ArrowDown: [0, -240] };
@@ -133,7 +141,7 @@ export function Wall() {
       gsap.to(pos.current, { x: `+=${m[e.key][0]}`, y: `+=${m[e.key][1]}`, duration: 0.6, ease: 'power2.out', onUpdate: render });
     };
     addEventListener('keydown', onKey);
-    return () => { st.removeEventListener('pointerdown', onDown); st.removeEventListener('pointermove', onMove); st.removeEventListener('pointerup', onUp); st.removeEventListener('pointercancel', onUp); removeEventListener('keydown', onKey); };
+    return () => { st.removeEventListener('click', onClick); st.removeEventListener('pointerdown', onDown); st.removeEventListener('pointermove', onMove); st.removeEventListener('pointerup', onUp); st.removeEventListener('pointercancel', onCancel); removeEventListener('keydown', onKey); };
   }, [render, open]);
 
   return (
@@ -144,7 +152,7 @@ export function Wall() {
       </div>
       <div className="wall" ref={stage} tabIndex={0} aria-label="Photo wall. Drag, swipe or use the arrow keys to move; select a photo to open it.">
         <div className="wall-layer" ref={layer} />
-        <div className="wall-hint" aria-hidden="true"><span>✋</span> Drag · tap a photo</div>
+        <div className="wall-hint" aria-hidden="true"><span>✋</span> <span className="on-wide">Drag</span><span className="on-phone">Swipe sideways</span> · tap a photo</div>
       </div>
       {open !== null && <Viewer list={list} index={open} from={opener.current} onChange={setOpen} onClose={() => setOpen(null)} />}
     </section>

@@ -1,0 +1,24 @@
+/* Contact page on phones. Loaded after contact.css. */
+@media (max-width: 760px) {
+  .ct1 { padding: 48px 0 60px; }
+  .ct1-grid { gap: 28px; }
+  .ct1-left { text-align: center; }
+  .ct1 h1 { font-size: clamp(1.9rem, 9.6vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+  .ct1-lead { margin: 14px auto 22px; font-size: 1.02rem; line-height: 1.55; text-wrap: balance; }
+
+  /* Email and phone side by side, reply time below */
+  .ct1-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: none; }
+  .ct1-lines > * { flex-direction: column; gap: 8px; padding: 14px 6px; text-align: center; }
+  .ct1-lines span { font-size: .88rem; }
+  .ct1-lines > div { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 12px; padding: 10px; text-align: left; }
+
+  /* Postcard */
+  .postcard { padding: 34px 20px 24px; }
+  .pc-stamp { width: 58px; height: 68px; top: 20px; right: 18px; padding: 5px; }
+  .pc-stamp img { width: 42px; }
+  .pc-label { margin-top: 18px; }
+  .chips-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips-pick button { min-height: 44px; padding: 8px 6px; }
+  .pc-msg textarea { min-height: 8rem; height: 8rem; }
+  .pc-to input { border-radius: 0; }
+}
