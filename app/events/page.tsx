@@ -131,7 +131,7 @@ export default function EventsPage() {
         <div className="wrap">
           <div className="sec-head reveal">
             <div><div className="tag">Calendar</div><h2>What’s coming up.</h2></div>
-            <p>Webinars are free and open to everyone. In-person events have member pricing.</p>
+            <p>Webinars are free and open to everyone.</p>
           </div>
           <EventList />
         </div>
@@ -160,8 +160,7 @@ export default function EventsPage() {
               <div className="bd">
                 <div className="k">MEMBERS</div>
                 <h4>Every replay, every takeaway</h4>
-                <p>Community membership unlocks the full replay library, the member directory and member pricing on every in-person event.</p>
-                <div className="ev-price"><b>$99</b><span>/ year</span></div>
+                <p>Community membership unlocks the full replay library and the member directory.</p>
                 <a className="btn btn-primary" href="mailto:info@discover-org.us?subject=Community%20membership">Become a member <span className="arr">→</span></a>
               </div>
             </div>
@@ -211,7 +210,7 @@ export default function EventsPage() {
         <div className="wrap ev-faq-grid">
           <div><div className="tag">FAQ</div><h2>Good to know.</h2></div>
           <div className="faq">
-            <details open><summary>Do I need to be a member to join a Career Chat?</summary><p>No. Live webinars are free and open to everyone. Membership adds the replay library, takeaways and member pricing on in-person events.</p></details>
+            <details open><summary>Do I need to be a member to join a Career Chat?</summary><p>No. Live webinars are free and open to everyone. Membership adds the replay library and takeaways.</p></details>
             <details><summary>How do I get the joining link?</summary><p>Register on this page. We email your link and a calendar invite before the session.</p></details>
             <details><summary>Can I ask the speaker a question?</summary><p>Yes. Add it when you register or ask live: half of every chat is open Q&amp;A.</p></details>
             <details><summary>Will there be a recording?</summary><p>Members get the full replay and a one-page summary. Non-members can request a replay by email.</p></details>

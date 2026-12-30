@@ -143,7 +143,7 @@ export function Home() {
             <div className="ha-way-img"><img src="/assets/img/IMG_5188.jpg" alt="" loading="lazy" /></div>
             <div>
               <h3>For professionals</h3>
-              <p>Meet senior leaders from 25+ companies, join live chats with executives and spend two days at the Summit. Membership from $99 a year.</p>
+              <p>Meet senior leaders from 25+ companies, join live chats with executives and spend two days at the Summit.</p>
               <span className="ha-go">Explore membership</span>
             </div>
           </a>

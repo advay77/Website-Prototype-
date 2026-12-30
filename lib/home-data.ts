@@ -61,7 +61,7 @@ export const PROGRAMS = [
   { t: 'Earth Day Sustainability Summit', d: 'Responsible leadership across supply chains, with students and emerging leaders.', when: 'April, Newark NJ', img: '/assets/summit/panel-women-1600.jpg', href: '/events' },
   { t: 'Diverse Talent Network', d: 'Students and early-career talent from Rutgers, Penn State and partner universities, introduced to partner companies.', when: 'For partner companies', img: '/assets/summit/career-fair-1600.jpg', href: '/sponsors' },
   { t: 'Lead and volunteer', d: 'Join a workstream or committee and lead alongside executives from partner companies.', when: 'Year-round, members', img: '/assets/summit/breakouts-1600.jpg', href: '/contact' },
-  { t: 'Member community', d: 'Member directory, the Career Chat replay library and member pricing on events.', when: 'Membership from $99 a year', img: '/assets/summit/networking-1600.jpg', href: '/professionals' },
+  { t: 'Member community', d: 'Member directory and the Career Chat replay library.', when: 'Year-round', img: '/assets/summit/networking-1600.jpg', href: '/professionals' },
 ];
 
 /** Short real clips of attendees and speakers from the Summit page. */
